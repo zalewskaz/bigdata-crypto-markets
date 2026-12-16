@@ -143,42 +143,6 @@ Each technology in this chain has a clearly separated responsibility ([Table](#t
 
 ## Running the system
 
-The system runs locally in Docker Compose. Currently it consists of Kafka and NiFi, which collect the live cryptocurrency trade stream; further components will be added in the next stages.
+The system runs locally in Docker Compose. Copy `.env.example` to `.env`, fill in the Alpha Vantage API key and start the containers with `docker compose up -d`. Kafka topics and HDFS directories are created automatically on the first start.
 
-### Configuration
-
-Copy `.env.example` to `.env` and fill in the Alpha Vantage API key. The `.env` file is not stored in the repository.
-
-### Starting the containers
-
-```bash
-docker compose up -d
-docker compose logs kafka-init
-```
-
-The `kafka-init` service creates the Kafka topics (`crypto_trades`, `crypto_prices`, `market_data`, `dlq`) and lists them at the end of its log. NiFi needs 1-2 minutes to start.
-
-### Importing the NiFi flow
-
-The trade ingestion flow is stored in `nifi/coinbase_trades.json`.
-
-1. Open <http://localhost:8080/nifi> (NiFi 1.28, no login).
-2. Drag the **Process Group** icon from the top toolbar onto the canvas, click the upload icon next to the name field and select `nifi/coinbase_trades.json`.
-3. Right-click the imported group, choose **Configure → Controller Services**, open the `Java truststore` service and set **Truststore Password** to `changeit` (the default password of the Java truststore; sensitive values are not exported with the flow).
-4. Right-click the group and choose **Enable all controller services**, then **Start**.
-
-The flow connects to the Coinbase WebSocket and subscribes to the `matches` channel for BTC-USD and ETH-USD. `EvaluateJsonPath` extracts the message fields into attributes, `RouteOnAttribute` keeps only trades (`type` = `match`), `ReplaceText` builds a record with the seven trade attributes and `PublishKafka_2_6` publishes it to the `crypto_trades` topic with the trading pair as the key. Messages that are not valid JSON are sent to `dlq`.
-
-### Checking the result
-
-```bash
-docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh \
-  --bootstrap-server localhost:9092 --topic crypto_trades \
-  --max-messages 5 --property print.key=true
-```
-
-The command should print five trades in JSON format, each preceded by its trading pair.
-
-### Stopping
-
-`docker compose stop` stops the containers and keeps all data in Docker volumes; `docker compose start` resumes the collection. `docker compose down -v` removes the containers together with the collected data.
+The NiFi flows are stored in `nifi/crypto_pipeline.json` and can be imported in the NiFi UI at <http://localhost:8080/nifi>.

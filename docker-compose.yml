@@ -1,8 +1,9 @@
-# Local runtime: Kafka (KRaft, single node) + NiFi.
-# Further services (HDFS, Hive, Spark, HBase, Jupyter) will be added step by step.
+# Local runtime: Kafka (KRaft, single node), NiFi, HDFS.
+# Further services (Hive, Spark, HBase, Jupyter) will be added step by step.
 #
 #   docker compose up -d
-#   NiFi UI: http://localhost:8080/nifi
+#   NiFi UI:     http://localhost:8080/nifi
+#   HDFS UI:     http://localhost:9870
 
 services:
   kafka:
@@ -47,6 +48,64 @@ services:
     entrypoint: ["sh", "/scripts/create_topics.sh"]
     restart: "no"
 
+  namenode:
+    image: apache/hadoop:3.4.1
+    platform: linux/amd64   # no arm64 image, runs emulated on Apple Silicon
+    container_name: namenode
+    hostname: namenode
+    user: root
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"   # UI: http://localhost:9870
+    environment:
+      ENSURE_NAMENODE_DIR: /hadoop/namenode/current   # formats HDFS on the first start
+      HDFS_NAMENODE_OPTS: "-Xmx512m"
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - hdfs-namenode:/hadoop/namenode
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF"]
+      interval: 15s
+      timeout: 30s
+      retries: 20
+      start_period: 60s
+    restart: unless-stopped
+
+  datanode:
+    image: apache/hadoop:3.4.1
+    platform: linux/amd64
+    container_name: datanode
+    hostname: datanode
+    user: root
+    command: ["hdfs", "datanode"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx512m"
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - hdfs-datanode:/hadoop/datanode
+    depends_on:
+      - namenode
+    restart: unless-stopped
+
+  hdfs-init:
+    image: apache/hadoop:3.4.1
+    platform: linux/amd64
+    container_name: hdfs-init
+    user: root
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode:
+        condition: service_started
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hdfs:/scripts:ro
+    command: ["sh", "/scripts/create_dirs.sh"]
+    restart: "no"
+
   nifi:
     image: apache/nifi:1.28.1
     container_name: nifi
@@ -65,6 +124,8 @@ services:
       - nifi-content:/opt/nifi/nifi-current/content_repository
       - nifi-provenance:/opt/nifi/nifi-current/provenance_repository
       - nifi-logs:/opt/nifi/nifi-current/logs
+      # Hadoop client config for PutHDFS
+      - ./hadoop:/opt/nifi/hadoop-conf:ro
     depends_on:
       kafka:
         condition: service_healthy
@@ -72,6 +133,8 @@ services:
 
 volumes:
   kafka-data:
+  hdfs-namenode:
+  hdfs-datanode:
   nifi-conf:
   nifi-state:
   nifi-database:
