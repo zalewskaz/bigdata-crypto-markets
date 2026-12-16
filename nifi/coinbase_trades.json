@@ -1,7 +1,7 @@
 {
   "flowContents": {
-    "identifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-    "instanceIdentifier": "3cacde23-01a2-1000-0a6a-b5b650a3b3b3",
+    "identifier": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+    "instanceIdentifier": "7f98a148-01a2-1000-c38b-324b28832740",
     "name": "coinbase_trades",
     "comments": "",
     "position": {
@@ -12,471 +12,8 @@
     "remoteProcessGroups": [],
     "processors": [
       {
-        "identifier": "d2e8cc4b-fc36-345a-8330-060d63d6d296",
-        "instanceIdentifier": "3cacded8-01a2-1000-5741-7d465b7723d9",
-        "name": "Extract message fields",
-        "comments": "",
-        "position": {
-          "x": 0.0,
-          "y": 250.0
-        },
-        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-standard-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "Destination": "flowfile-attribute",
-          "trade.id": "$.trade_id",
-          "trade.size": "$.size",
-          "trade.price": "$.price",
-          "Max String Length": "20 MB",
-          "Return Type": "auto-detect",
-          "product_id": "$.product_id",
-          "trade.side": "$.side",
-          "msg.type": "$.type",
-          "Null Value Representation": "empty string",
-          "trade.time": "$.time",
-          "Path Not Found Behavior": "ignore"
-        },
-        "propertyDescriptors": {
-          "Destination": {
-            "name": "Destination",
-            "displayName": "Destination",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "trade.id": {
-            "name": "trade.id",
-            "displayName": "trade.id",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "trade.size": {
-            "name": "trade.size",
-            "displayName": "trade.size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "trade.price": {
-            "name": "trade.price",
-            "displayName": "trade.price",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "Max String Length": {
-            "name": "Max String Length",
-            "displayName": "Max String Length",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Return Type": {
-            "name": "Return Type",
-            "displayName": "Return Type",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "product_id": {
-            "name": "product_id",
-            "displayName": "product_id",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "trade.side": {
-            "name": "trade.side",
-            "displayName": "trade.side",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "msg.type": {
-            "name": "msg.type",
-            "displayName": "msg.type",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "Null Value Representation": {
-            "name": "Null Value Representation",
-            "displayName": "Null Value Representation",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "trade.time": {
-            "name": "trade.time",
-            "displayName": "trade.time",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "Path Not Found Behavior": {
-            "name": "Path Not Found Behavior",
-            "displayName": "Path Not Found Behavior",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          }
-        },
-        "style": {},
-        "schedulingPeriod": "0 sec",
-        "schedulingStrategy": "TIMER_DRIVEN",
-        "executionNode": "ALL",
-        "penaltyDuration": "30 sec",
-        "yieldDuration": "1 sec",
-        "bulletinLevel": "WARN",
-        "runDurationMillis": 0,
-        "concurrentlySchedulableTaskCount": 1,
-        "autoTerminatedRelationships": [],
-        "scheduledState": "ENABLED",
-        "retryCount": 10,
-        "retriedRelationships": [],
-        "backoffMechanism": "PENALIZE_FLOWFILE",
-        "maxBackoffPeriod": "10 mins",
-        "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "fb23b31e-98ab-3fea-a480-523cf1d3d57e",
-        "instanceIdentifier": "3cacdee9-01a2-1000-d0cc-54a4620ef22e",
-        "name": "Keep trade attributes",
-        "comments": "",
-        "position": {
-          "x": 0.0,
-          "y": 750.0
-        },
-        "type": "org.apache.nifi.processors.jolt.JoltTransformJSON",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-jolt-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "JSON Source": "FLOW_FILE",
-          "Jolt Transform": "jolt-transform-chain",
-          "JSON Source Attribute": null,
-          "Max String Length": "20 MB",
-          "Transform Cache Size": "1",
-          "Custom Transformation Class Name": null,
-          "Custom Module Directory": null,
-          "Pretty Print": "false",
-          "Jolt Specification": "[{\"operation\": \"shift\", \"spec\": {\"trade_id\": \"trade_id\", \"product_id\": \"product_id\", \"price\": \"price\", \"size\": \"size\", \"side\": \"side\", \"sequence\": \"sequence\", \"time\": \"time\"}}]"
-        },
-        "propertyDescriptors": {
-          "JSON Source": {
-            "name": "JSON Source",
-            "displayName": "JSON Source",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Jolt Transform": {
-            "name": "Jolt Transform",
-            "displayName": "Jolt Transform",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "JSON Source Attribute": {
-            "name": "JSON Source Attribute",
-            "displayName": "JSON Source Attribute",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Max String Length": {
-            "name": "Max String Length",
-            "displayName": "Max String Length",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Transform Cache Size": {
-            "name": "Transform Cache Size",
-            "displayName": "Transform Cache Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Custom Transformation Class Name": {
-            "name": "Custom Transformation Class Name",
-            "displayName": "Custom Transformation Class Name",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Custom Module Directory": {
-            "name": "Custom Module Directory",
-            "displayName": "Custom Module Directory",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false,
-            "resourceDefinition": {
-              "cardinality": "MULTIPLE",
-              "resourceTypes": [
-                "DIRECTORY",
-                "FILE"
-              ]
-            }
-          },
-          "Pretty Print": {
-            "name": "Pretty Print",
-            "displayName": "Pretty Print",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Jolt Specification": {
-            "name": "Jolt Specification",
-            "displayName": "Jolt Specification",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false,
-            "resourceDefinition": {
-              "cardinality": "SINGLE",
-              "resourceTypes": [
-                "TEXT",
-                "FILE"
-              ]
-            }
-          }
-        },
-        "style": {},
-        "schedulingPeriod": "0 sec",
-        "schedulingStrategy": "TIMER_DRIVEN",
-        "executionNode": "ALL",
-        "penaltyDuration": "30 sec",
-        "yieldDuration": "1 sec",
-        "bulletinLevel": "WARN",
-        "runDurationMillis": 0,
-        "concurrentlySchedulableTaskCount": 1,
-        "autoTerminatedRelationships": [],
-        "scheduledState": "ENABLED",
-        "retryCount": 10,
-        "retriedRelationships": [],
-        "backoffMechanism": "PENALIZE_FLOWFILE",
-        "maxBackoffPeriod": "10 mins",
-        "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "a1fc05f1-1468-3bb0-815c-2d8ebf83e60d",
-        "instanceIdentifier": "3cacdf03-01a2-1000-38d0-8dda778cc4b6",
-        "name": "Publish crypto_trades",
-        "comments": "",
-        "position": {
-          "x": 0.0,
-          "y": 1000.0
-        },
-        "type": "org.apache.nifi.kafka.processors.PublishKafka",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-kafka-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "compression.type": "none",
-          "acks": "all",
-          "Message Demarcator": null,
-          "Kafka Key Attribute Encoding": "utf-8",
-          "Record Reader": null,
-          "Record Metadata Strategy": "FROM_PROPERTIES",
-          "Transactional ID Prefix": null,
-          "Header Encoding": "UTF-8",
-          "max.request.size": "1 MB",
-          "Topic Name": "crypto_trades",
-          "Kafka Key": "${product_id}",
-          "partition": null,
-          "Kafka Connection Service": "6fa0d427-5ea5-3e3a-8247-5499370595e2",
-          "Publish Strategy": "USE_VALUE",
-          "Record Key Writer": null,
-          "Failure Strategy": "Route to Failure",
-          "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
-          "Record Writer": null,
-          "Transactions Enabled": "true",
-          "Message Key Field": null,
-          "FlowFile Attribute Header Pattern": null
-        },
-        "propertyDescriptors": {
-          "compression.type": {
-            "name": "compression.type",
-            "displayName": "Compression Type",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "acks": {
-            "name": "acks",
-            "displayName": "Delivery Guarantee",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Message Demarcator": {
-            "name": "Message Demarcator",
-            "displayName": "Message Demarcator",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Kafka Key Attribute Encoding": {
-            "name": "Kafka Key Attribute Encoding",
-            "displayName": "Kafka Key Attribute Encoding",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Record Reader": {
-            "name": "Record Reader",
-            "displayName": "Record Reader",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Record Metadata Strategy": {
-            "name": "Record Metadata Strategy",
-            "displayName": "Record Metadata Strategy",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Transactional ID Prefix": {
-            "name": "Transactional ID Prefix",
-            "displayName": "Transactional ID Prefix",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Header Encoding": {
-            "name": "Header Encoding",
-            "displayName": "Header Encoding",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "max.request.size": {
-            "name": "max.request.size",
-            "displayName": "Max Request Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Topic Name": {
-            "name": "Topic Name",
-            "displayName": "Topic Name",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Kafka Key": {
-            "name": "Kafka Key",
-            "displayName": "Kafka Key",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "partition": {
-            "name": "partition",
-            "displayName": "Partition",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Kafka Connection Service": {
-            "name": "Kafka Connection Service",
-            "displayName": "Kafka Connection Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Publish Strategy": {
-            "name": "Publish Strategy",
-            "displayName": "Publish Strategy",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Record Key Writer": {
-            "name": "Record Key Writer",
-            "displayName": "Record Key Writer",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Failure Strategy": {
-            "name": "Failure Strategy",
-            "displayName": "Failure Strategy",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "partitioner.class": {
-            "name": "partitioner.class",
-            "displayName": "Partitioner Class",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Record Writer": {
-            "name": "Record Writer",
-            "displayName": "Record Writer",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Transactions Enabled": {
-            "name": "Transactions Enabled",
-            "displayName": "Transactions Enabled",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Message Key Field": {
-            "name": "Message Key Field",
-            "displayName": "Message Key Field",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "FlowFile Attribute Header Pattern": {
-            "name": "FlowFile Attribute Header Pattern",
-            "displayName": "FlowFile Attribute Header Pattern",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          }
-        },
-        "style": {},
-        "schedulingPeriod": "0 sec",
-        "schedulingStrategy": "TIMER_DRIVEN",
-        "executionNode": "ALL",
-        "penaltyDuration": "30 sec",
-        "yieldDuration": "1 sec",
-        "bulletinLevel": "WARN",
-        "runDurationMillis": 0,
-        "concurrentlySchedulableTaskCount": 1,
-        "autoTerminatedRelationships": [
-          "success"
-        ],
-        "scheduledState": "ENABLED",
-        "retryCount": 10,
-        "retriedRelationships": [],
-        "backoffMechanism": "PENALIZE_FLOWFILE",
-        "maxBackoffPeriod": "10 mins",
-        "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "5126d383-7970-3cab-b338-a401c9319cc8",
-        "instanceIdentifier": "3cacdec9-01a2-1000-621b-ee84b0abec4b",
+        "identifier": "c5f365fd-84a0-33fd-a68b-040bde4935a3",
+        "instanceIdentifier": "7f98a195-01a2-1000-95e1-d3b1b58e03ee",
         "name": "Connect Coinbase WebSocket",
         "comments": "",
         "position": {
@@ -487,10 +24,10 @@
         "bundle": {
           "group": "org.apache.nifi",
           "artifact": "nifi-websocket-processors-nar",
-          "version": "2.6.0"
+          "version": "1.28.1"
         },
         "properties": {
-          "websocket-client-controller-service": "511abd26-b87e-39d1-8c97-84cf114f387c",
+          "websocket-client-controller-service": "450cb89f-2e46-3992-b61b-48aaa5fe062b",
           "websocket-client-id": "coinbase"
         },
         "propertyDescriptors": {
@@ -498,15 +35,13 @@
             "name": "websocket-client-controller-service",
             "displayName": "WebSocket Client ControllerService",
             "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "websocket-client-id": {
             "name": "websocket-client-id",
             "displayName": "WebSocket Client Id",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           }
         },
         "style": {},
@@ -519,7 +54,6 @@
         "runDurationMillis": 0,
         "concurrentlySchedulableTaskCount": 1,
         "autoTerminatedRelationships": [
-          "disconnected",
           "success",
           "failure",
           "binary message"
@@ -530,98 +64,26 @@
         "backoffMechanism": "PENALIZE_FLOWFILE",
         "maxBackoffPeriod": "10 mins",
         "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       },
       {
-        "identifier": "189db50a-8c06-39ac-9b49-5773552ee038",
-        "instanceIdentifier": "3cacded4-01a2-1000-3798-30d56f16ecc1",
-        "name": "Send subscribe message",
+        "identifier": "727b8ff7-ab5e-3ccb-982f-958a8abb42e5",
+        "instanceIdentifier": "7f98a1ef-01a2-1000-c9db-09ac1d6749ab",
+        "name": "Build trade record",
         "comments": "",
         "position": {
-          "x": 1000.0,
-          "y": 0.0
-        },
-        "type": "org.apache.nifi.processors.websocket.PutWebSocket",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-websocket-processors-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "websocket-session-id": "${websocket.session.id}",
-          "websocket-controller-service-id": "${websocket.controller.service.id}",
-          "websocket-message-type": "TEXT",
-          "websocket-endpoint-id": "${websocket.endpoint.id}"
-        },
-        "propertyDescriptors": {
-          "websocket-session-id": {
-            "name": "websocket-session-id",
-            "displayName": "WebSocket Session Id",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "websocket-controller-service-id": {
-            "name": "websocket-controller-service-id",
-            "displayName": "WebSocket ControllerService Id",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "websocket-message-type": {
-            "name": "websocket-message-type",
-            "displayName": "WebSocket Message Type",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "websocket-endpoint-id": {
-            "name": "websocket-endpoint-id",
-            "displayName": "WebSocket Endpoint Id",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          }
-        },
-        "style": {},
-        "schedulingPeriod": "0 sec",
-        "schedulingStrategy": "TIMER_DRIVEN",
-        "executionNode": "ALL",
-        "penaltyDuration": "30 sec",
-        "yieldDuration": "1 sec",
-        "bulletinLevel": "WARN",
-        "runDurationMillis": 0,
-        "concurrentlySchedulableTaskCount": 1,
-        "autoTerminatedRelationships": [
-          "success",
-          "failure"
-        ],
-        "scheduledState": "ENABLED",
-        "retryCount": 10,
-        "retriedRelationships": [],
-        "backoffMechanism": "PENALIZE_FLOWFILE",
-        "maxBackoffPeriod": "10 mins",
-        "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "e4fe0246-b848-302c-940e-10f40ec67e0b",
-        "instanceIdentifier": "3cacdece-01a2-1000-9abd-905fbfbc7a8a",
-        "name": "Build subscribe message",
-        "comments": "",
-        "position": {
-          "x": 500.0,
-          "y": 0.0
+          "x": 0.0,
+          "y": 750.0
         },
         "type": "org.apache.nifi.processors.standard.ReplaceText",
         "bundle": {
           "group": "org.apache.nifi",
           "artifact": "nifi-standard-nar",
-          "version": "2.6.0"
+          "version": "1.28.1"
         },
         "properties": {
           "Regular Expression": "(?s)(^.*$)",
-          "Replacement Value": "{\"type\": \"subscribe\", \"product_ids\": [\"BTC-USD\", \"ETH-USD\"], \"channels\": [\"matches\", \"heartbeat\"]}",
+          "Replacement Value": "{\"trade_id\":${trade.id},\"product_id\":\"${product_id}\",\"price\":\"${trade.price}\",\"size\":\"${trade.size}\",\"side\":\"${trade.side}\",\"sequence\":${trade.sequence},\"time\":\"${trade.time}\"}",
           "Evaluation Mode": "Entire text",
           "Text to Prepend": null,
           "Line-by-Line Evaluation Mode": "All",
@@ -635,64 +97,155 @@
             "name": "Regular Expression",
             "displayName": "Search Value",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Replacement Value": {
             "name": "Replacement Value",
             "displayName": "Replacement Value",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Evaluation Mode": {
             "name": "Evaluation Mode",
             "displayName": "Evaluation Mode",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Text to Prepend": {
             "name": "Text to Prepend",
             "displayName": "Text to Prepend",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Line-by-Line Evaluation Mode": {
             "name": "Line-by-Line Evaluation Mode",
             "displayName": "Line-by-Line Evaluation Mode",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Character Set": {
             "name": "Character Set",
             "displayName": "Character Set",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Maximum Buffer Size": {
             "name": "Maximum Buffer Size",
             "displayName": "Maximum Buffer Size",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Replacement Strategy": {
             "name": "Replacement Strategy",
             "displayName": "Replacement Strategy",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Text to Append": {
             "name": "Text to Append",
             "displayName": "Text to Append",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "866c2052-0e7c-3f31-b8f8-3807cec774bd",
+        "instanceIdentifier": "7f98a1a5-01a2-1000-3bba-6dddf710a8bd",
+        "name": "Build subscribe message",
+        "comments": "",
+        "position": {
+          "x": 500.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.standard.ReplaceText",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "Regular Expression": "(?s)(^.*$)",
+          "Replacement Value": "{\"type\": \"subscribe\", \"product_ids\": [\"BTC-USD\", \"ETH-USD\"], \"channels\": [\"matches\"]}",
+          "Evaluation Mode": "Entire text",
+          "Text to Prepend": null,
+          "Line-by-Line Evaluation Mode": "All",
+          "Character Set": "UTF-8",
+          "Maximum Buffer Size": "1 MB",
+          "Replacement Strategy": "Always Replace",
+          "Text to Append": null
+        },
+        "propertyDescriptors": {
+          "Regular Expression": {
+            "name": "Regular Expression",
+            "displayName": "Search Value",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Replacement Value": {
+            "name": "Replacement Value",
+            "displayName": "Replacement Value",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Evaluation Mode": {
+            "name": "Evaluation Mode",
+            "displayName": "Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Text to Prepend": {
+            "name": "Text to Prepend",
+            "displayName": "Text to Prepend",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Line-by-Line Evaluation Mode": {
+            "name": "Line-by-Line Evaluation Mode",
+            "displayName": "Line-by-Line Evaluation Mode",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Maximum Buffer Size": {
+            "name": "Maximum Buffer Size",
+            "displayName": "Maximum Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Replacement Strategy": {
+            "name": "Replacement Strategy",
+            "displayName": "Replacement Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Text to Append": {
+            "name": "Text to Append",
+            "displayName": "Text to Append",
+            "identifiesControllerService": false,
+            "sensitive": false
           }
         },
         "style": {},
@@ -713,11 +266,455 @@
         "backoffMechanism": "PENALIZE_FLOWFILE",
         "maxBackoffPeriod": "10 mins",
         "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       },
       {
-        "identifier": "d28f6ac3-937f-396b-ac12-6545a50bcb80",
-        "instanceIdentifier": "3cacdedd-01a2-1000-9b3b-0259d86b274f",
+        "identifier": "6ee42c75-cbff-3bf8-b82f-c9f34cbaa529",
+        "instanceIdentifier": "7f98a1ff-01a2-1000-8b74-da0f4839bed6",
+        "name": "Publish crypto_trades",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 1000.0
+        },
+        "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-2-6-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "compression.type": "none",
+          "attribute-name-regex": null,
+          "bootstrap.servers": "kafka:29092",
+          "sasl.kerberos.principal": null,
+          "sasl.kerberos.service.name": null,
+          "kerberos-credentials-service": null,
+          "kafka-key": "${product_id}",
+          "partition": null,
+          "sasl.mechanism": "GSSAPI",
+          "max.block.ms": "5 sec",
+          "message-header-encoding": "UTF-8",
+          "kerberos-user-service": null,
+          "message-demarcator": null,
+          "transactional-id-prefix": null,
+          "ack.wait.time": "5 secs",
+          "sasl.username": null,
+          "use-transactions": "false",
+          "acks": "all",
+          "aws.profile.name": null,
+          "security.protocol": "PLAINTEXT",
+          "ssl.context.service": null,
+          "max.request.size": "1 MB",
+          "sasl.token.auth": "false",
+          "Failure Strategy": "Rollback",
+          "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+          "sasl.kerberos.keytab": null,
+          "topic": "crypto_trades",
+          "key-attribute-encoding": "utf-8"
+        },
+        "propertyDescriptors": {
+          "compression.type": {
+            "name": "compression.type",
+            "displayName": "Compression Type",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "attribute-name-regex": {
+            "name": "attribute-name-regex",
+            "displayName": "Attributes to Send as Headers (Regex)",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "bootstrap.servers": {
+            "name": "bootstrap.servers",
+            "displayName": "Kafka Brokers",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.kerberos.principal": {
+            "name": "sasl.kerberos.principal",
+            "displayName": "Kerberos Principal",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.kerberos.service.name": {
+            "name": "sasl.kerberos.service.name",
+            "displayName": "Kerberos Service Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "kerberos-credentials-service": {
+            "name": "kerberos-credentials-service",
+            "displayName": "Kerberos Credentials Service",
+            "identifiesControllerService": true,
+            "sensitive": false
+          },
+          "kafka-key": {
+            "name": "kafka-key",
+            "displayName": "Kafka Key",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "partition": {
+            "name": "partition",
+            "displayName": "Partition",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.mechanism": {
+            "name": "sasl.mechanism",
+            "displayName": "SASL Mechanism",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "max.block.ms": {
+            "name": "max.block.ms",
+            "displayName": "Max Metadata Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "message-header-encoding": {
+            "name": "message-header-encoding",
+            "displayName": "Message Header Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "kerberos-user-service": {
+            "name": "kerberos-user-service",
+            "displayName": "Kerberos User Service",
+            "identifiesControllerService": true,
+            "sensitive": false
+          },
+          "message-demarcator": {
+            "name": "message-demarcator",
+            "displayName": "Message Demarcator",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "transactional-id-prefix": {
+            "name": "transactional-id-prefix",
+            "displayName": "Transactional Id Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "ack.wait.time": {
+            "name": "ack.wait.time",
+            "displayName": "Acknowledgment Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.username": {
+            "name": "sasl.username",
+            "displayName": "Username",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "use-transactions": {
+            "name": "use-transactions",
+            "displayName": "Use Transactions",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "acks": {
+            "name": "acks",
+            "displayName": "Delivery Guarantee",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "aws.profile.name": {
+            "name": "aws.profile.name",
+            "displayName": "AWS Profile Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "security.protocol": {
+            "name": "security.protocol",
+            "displayName": "Security Protocol",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "ssl.context.service": {
+            "name": "ssl.context.service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false
+          },
+          "max.request.size": {
+            "name": "max.request.size",
+            "displayName": "Max Request Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.token.auth": {
+            "name": "sasl.token.auth",
+            "displayName": "Token Authentication",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Failure Strategy": {
+            "name": "Failure Strategy",
+            "displayName": "Failure Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "partitioner.class": {
+            "name": "partitioner.class",
+            "displayName": "Partitioner class",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.kerberos.keytab": {
+            "name": "sasl.kerberos.keytab",
+            "displayName": "Kerberos Keytab",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "resourceDefinition": {
+              "cardinality": "SINGLE",
+              "resourceTypes": [
+                "FILE"
+              ]
+            }
+          },
+          "topic": {
+            "name": "topic",
+            "displayName": "Topic Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.password": {
+            "name": "sasl.password",
+            "displayName": "Password",
+            "identifiesControllerService": false,
+            "sensitive": true
+          },
+          "key-attribute-encoding": {
+            "name": "key-attribute-encoding",
+            "displayName": "Key Attribute Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success",
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "560ee16d-9811-3615-b0ae-5884a50d426b",
+        "instanceIdentifier": "7f98a1c0-01a2-1000-62dc-6868819ea0e6",
+        "name": "Extract message fields",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 250.0
+        },
+        "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "Destination": "flowfile-attribute",
+          "trade.id": "$.trade_id",
+          "Max String Length": "20 MB",
+          "Return Type": "auto-detect",
+          "msg.type": "$.type",
+          "Null Value Representation": "empty string",
+          "trade.time": "$.time",
+          "Path Not Found Behavior": "ignore",
+          "trade.size": "$.size",
+          "trade.price": "$.price",
+          "product_id": "$.product_id",
+          "trade.sequence": "$.sequence",
+          "trade.side": "$.side"
+        },
+        "propertyDescriptors": {
+          "Destination": {
+            "name": "Destination",
+            "displayName": "Destination",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.id": {
+            "name": "trade.id",
+            "displayName": "trade.id",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Return Type": {
+            "name": "Return Type",
+            "displayName": "Return Type",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "msg.type": {
+            "name": "msg.type",
+            "displayName": "msg.type",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Null Value Representation": {
+            "name": "Null Value Representation",
+            "displayName": "Null Value Representation",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.time": {
+            "name": "trade.time",
+            "displayName": "trade.time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "Path Not Found Behavior": {
+            "name": "Path Not Found Behavior",
+            "displayName": "Path Not Found Behavior",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.size": {
+            "name": "trade.size",
+            "displayName": "trade.size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.price": {
+            "name": "trade.price",
+            "displayName": "trade.price",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "product_id": {
+            "name": "product_id",
+            "displayName": "product_id",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.sequence": {
+            "name": "trade.sequence",
+            "displayName": "trade.sequence",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "trade.side": {
+            "name": "trade.side",
+            "displayName": "trade.side",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "57a26e55-40d8-3705-b9b3-a8293bab0865",
+        "instanceIdentifier": "7f98a1b3-01a2-1000-47f7-3982c10f1f9d",
+        "name": "Send subscribe message",
+        "comments": "",
+        "position": {
+          "x": 1000.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.websocket.PutWebSocket",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-websocket-processors-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "websocket-session-id": "${websocket.session.id}",
+          "websocket-controller-service-id": "${websocket.controller.service.id}",
+          "websocket-message-type": "TEXT",
+          "websocket-endpoint-id": "${websocket.endpoint.id}"
+        },
+        "propertyDescriptors": {
+          "websocket-session-id": {
+            "name": "websocket-session-id",
+            "displayName": "WebSocket Session Id",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "websocket-controller-service-id": {
+            "name": "websocket-controller-service-id",
+            "displayName": "WebSocket ControllerService Id",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "websocket-message-type": {
+            "name": "websocket-message-type",
+            "displayName": "WebSocket Message Type",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "websocket-endpoint-id": {
+            "name": "websocket-endpoint-id",
+            "displayName": "WebSocket Endpoint Id",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success",
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "a018d102-0e96-30f2-8b2b-6d29a6d1c373",
+        "instanceIdentifier": "7f98a1df-01a2-1000-9785-e9649867ac59",
         "name": "Route trades",
         "comments": "",
         "position": {
@@ -728,34 +725,24 @@
         "bundle": {
           "group": "org.apache.nifi",
           "artifact": "nifi-standard-nar",
-          "version": "2.6.0"
+          "version": "1.28.1"
         },
         "properties": {
           "Routing Strategy": "Route to Property name",
-          "trade": "${msg.type:equals('match'):and(${allAttributes('trade.id', 'product_id', 'trade.price', 'trade.size', 'trade.side', 'trade.time'):isEmpty():not()})}",
-          "invalid": "${msg.type:equals('match'):and(${anyAttribute('trade.id', 'product_id', 'trade.price', 'trade.size', 'trade.side', 'trade.time'):isEmpty()})}"
+          "trade": "${msg.type:equals('match')}"
         },
         "propertyDescriptors": {
           "Routing Strategy": {
             "name": "Routing Strategy",
             "displayName": "Routing Strategy",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "trade": {
             "name": "trade",
             "displayName": "trade",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
-          },
-          "invalid": {
-            "name": "invalid",
-            "displayName": "invalid",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": true
+            "sensitive": false
           }
         },
         "style": {},
@@ -776,193 +763,233 @@
         "backoffMechanism": "PENALIZE_FLOWFILE",
         "maxBackoffPeriod": "10 mins",
         "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       },
       {
-        "identifier": "16ce8d3d-3e83-39b8-ab2b-deedefdc1b3a",
-        "instanceIdentifier": "3cacdf09-01a2-1000-ba95-b3acacc38b8c",
+        "identifier": "2197fdda-152a-3851-89a2-e9c917f229b2",
+        "instanceIdentifier": "7f98a222-01a2-1000-6003-2a94382348fe",
         "name": "Publish dlq",
         "comments": "",
         "position": {
-          "x": 648.0,
-          "y": 504.0
+          "x": 500.0,
+          "y": 1000.0
         },
-        "type": "org.apache.nifi.kafka.processors.PublishKafka",
+        "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
         "bundle": {
           "group": "org.apache.nifi",
-          "artifact": "nifi-kafka-nar",
-          "version": "2.6.0"
+          "artifact": "nifi-kafka-2-6-nar",
+          "version": "1.28.1"
         },
         "properties": {
           "compression.type": "none",
-          "acks": "all",
-          "Message Demarcator": null,
-          "Kafka Key Attribute Encoding": "utf-8",
-          "Record Reader": null,
-          "Record Metadata Strategy": "FROM_PROPERTIES",
-          "Transactional ID Prefix": null,
-          "Header Encoding": "UTF-8",
-          "max.request.size": "1 MB",
-          "Topic Name": "dlq",
-          "Kafka Key": null,
+          "attribute-name-regex": null,
+          "bootstrap.servers": "kafka:29092",
+          "sasl.kerberos.principal": null,
+          "sasl.kerberos.service.name": null,
+          "kerberos-credentials-service": null,
+          "kafka-key": null,
           "partition": null,
-          "Kafka Connection Service": "6fa0d427-5ea5-3e3a-8247-5499370595e2",
-          "Publish Strategy": "USE_VALUE",
-          "Record Key Writer": null,
+          "sasl.mechanism": "GSSAPI",
+          "max.block.ms": "5 sec",
+          "message-header-encoding": "UTF-8",
+          "kerberos-user-service": null,
+          "message-demarcator": null,
+          "transactional-id-prefix": null,
+          "ack.wait.time": "5 secs",
+          "sasl.username": null,
+          "use-transactions": "false",
+          "acks": "all",
+          "aws.profile.name": null,
+          "security.protocol": "PLAINTEXT",
+          "ssl.context.service": null,
+          "max.request.size": "1 MB",
+          "sasl.token.auth": "false",
           "Failure Strategy": "Route to Failure",
           "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
-          "Record Writer": null,
-          "Transactions Enabled": "true",
-          "Message Key Field": null,
-          "FlowFile Attribute Header Pattern": null
+          "sasl.kerberos.keytab": null,
+          "topic": "dlq",
+          "key-attribute-encoding": "utf-8"
         },
         "propertyDescriptors": {
           "compression.type": {
             "name": "compression.type",
             "displayName": "Compression Type",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "acks": {
-            "name": "acks",
-            "displayName": "Delivery Guarantee",
+          "attribute-name-regex": {
+            "name": "attribute-name-regex",
+            "displayName": "Attributes to Send as Headers (Regex)",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Message Demarcator": {
-            "name": "Message Demarcator",
-            "displayName": "Message Demarcator",
+          "bootstrap.servers": {
+            "name": "bootstrap.servers",
+            "displayName": "Kafka Brokers",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Kafka Key Attribute Encoding": {
-            "name": "Kafka Key Attribute Encoding",
-            "displayName": "Kafka Key Attribute Encoding",
+          "sasl.kerberos.principal": {
+            "name": "sasl.kerberos.principal",
+            "displayName": "Kerberos Principal",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Record Reader": {
-            "name": "Record Reader",
-            "displayName": "Record Reader",
+          "sasl.kerberos.service.name": {
+            "name": "sasl.kerberos.service.name",
+            "displayName": "Kerberos Service Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "kerberos-credentials-service": {
+            "name": "kerberos-credentials-service",
+            "displayName": "Kerberos Credentials Service",
             "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Record Metadata Strategy": {
-            "name": "Record Metadata Strategy",
-            "displayName": "Record Metadata Strategy",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Transactional ID Prefix": {
-            "name": "Transactional ID Prefix",
-            "displayName": "Transactional ID Prefix",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Header Encoding": {
-            "name": "Header Encoding",
-            "displayName": "Header Encoding",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "max.request.size": {
-            "name": "max.request.size",
-            "displayName": "Max Request Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Topic Name": {
-            "name": "Topic Name",
-            "displayName": "Topic Name",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Kafka Key": {
-            "name": "Kafka Key",
+          "kafka-key": {
+            "name": "kafka-key",
             "displayName": "Kafka Key",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "partition": {
             "name": "partition",
             "displayName": "Partition",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Kafka Connection Service": {
-            "name": "Kafka Connection Service",
-            "displayName": "Kafka Connection Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Publish Strategy": {
-            "name": "Publish Strategy",
-            "displayName": "Publish Strategy",
+          "sasl.mechanism": {
+            "name": "sasl.mechanism",
+            "displayName": "SASL Mechanism",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Record Key Writer": {
-            "name": "Record Key Writer",
-            "displayName": "Record Key Writer",
+          "max.block.ms": {
+            "name": "max.block.ms",
+            "displayName": "Max Metadata Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "message-header-encoding": {
+            "name": "message-header-encoding",
+            "displayName": "Message Header Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "kerberos-user-service": {
+            "name": "kerberos-user-service",
+            "displayName": "Kerberos User Service",
             "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
+          },
+          "message-demarcator": {
+            "name": "message-demarcator",
+            "displayName": "Message Demarcator",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "transactional-id-prefix": {
+            "name": "transactional-id-prefix",
+            "displayName": "Transactional Id Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "ack.wait.time": {
+            "name": "ack.wait.time",
+            "displayName": "Acknowledgment Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.username": {
+            "name": "sasl.username",
+            "displayName": "Username",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "use-transactions": {
+            "name": "use-transactions",
+            "displayName": "Use Transactions",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "acks": {
+            "name": "acks",
+            "displayName": "Delivery Guarantee",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "aws.profile.name": {
+            "name": "aws.profile.name",
+            "displayName": "AWS Profile Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "security.protocol": {
+            "name": "security.protocol",
+            "displayName": "Security Protocol",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "ssl.context.service": {
+            "name": "ssl.context.service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false
+          },
+          "max.request.size": {
+            "name": "max.request.size",
+            "displayName": "Max Request Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.token.auth": {
+            "name": "sasl.token.auth",
+            "displayName": "Token Authentication",
+            "identifiesControllerService": false,
+            "sensitive": false
           },
           "Failure Strategy": {
             "name": "Failure Strategy",
             "displayName": "Failure Strategy",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "partitioner.class": {
             "name": "partitioner.class",
-            "displayName": "Partitioner Class",
+            "displayName": "Partitioner class",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "sasl.kerberos.keytab": {
+            "name": "sasl.kerberos.keytab",
+            "displayName": "Kerberos Keytab",
             "identifiesControllerService": false,
             "sensitive": false,
-            "dynamic": false
+            "resourceDefinition": {
+              "cardinality": "SINGLE",
+              "resourceTypes": [
+                "FILE"
+              ]
+            }
           },
-          "Record Writer": {
-            "name": "Record Writer",
-            "displayName": "Record Writer",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Transactions Enabled": {
-            "name": "Transactions Enabled",
-            "displayName": "Transactions Enabled",
+          "topic": {
+            "name": "topic",
+            "displayName": "Topic Name",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
-          "Message Key Field": {
-            "name": "Message Key Field",
-            "displayName": "Message Key Field",
+          "sasl.password": {
+            "name": "sasl.password",
+            "displayName": "Password",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": true
           },
-          "FlowFile Attribute Header Pattern": {
-            "name": "FlowFile Attribute Header Pattern",
-            "displayName": "FlowFile Attribute Header Pattern",
+          "key-attribute-encoding": {
+            "name": "key-attribute-encoding",
+            "displayName": "Key Attribute Encoding",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           }
         },
         "style": {},
@@ -984,30 +1011,166 @@
         "backoffMechanism": "PENALIZE_FLOWFILE",
         "maxBackoffPeriod": "10 mins",
         "componentType": "PROCESSOR",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       }
     ],
     "inputPorts": [],
     "outputPorts": [],
     "connections": [
       {
-        "identifier": "ffd3380e-c9e4-3daa-80c0-f76d3d4ca365",
-        "instanceIdentifier": "3cacdf19-01a2-1000-758a-21792758485e",
+        "identifier": "bf2361ba-5eb0-30af-a2f9-ca632a3a427f",
+        "instanceIdentifier": "7f98a28c-01a2-1000-ec0c-de648d52567e",
         "source": {
-          "id": "5126d383-7970-3cab-b338-a401c9319cc8",
+          "id": "727b8ff7-ab5e-3ccb-982f-958a8abb42e5",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Connect Coinbase WebSocket",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Build trade record",
           "comments": "",
-          "instanceIdentifier": "3cacdec9-01a2-1000-621b-ee84b0abec4b"
+          "instanceIdentifier": "7f98a1ef-01a2-1000-c9db-09ac1d6749ab"
         },
         "destination": {
-          "id": "d2e8cc4b-fc36-345a-8330-060d63d6d296",
+          "id": "2197fdda-152a-3851-89a2-e9c917f229b2",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Publish dlq",
+          "comments": "",
+          "instanceIdentifier": "7f98a222-01a2-1000-6003-2a94382348fe"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "7353e76a-ddb5-3d18-b6a5-b56aebca919c",
+        "instanceIdentifier": "7f98a284-01a2-1000-466a-56261bae4f65",
+        "source": {
+          "id": "727b8ff7-ab5e-3ccb-982f-958a8abb42e5",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Build trade record",
+          "comments": "",
+          "instanceIdentifier": "7f98a1ef-01a2-1000-c9db-09ac1d6749ab"
+        },
+        "destination": {
+          "id": "6ee42c75-cbff-3bf8-b82f-c9f34cbaa529",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Publish crypto_trades",
+          "comments": "",
+          "instanceIdentifier": "7f98a1ff-01a2-1000-8b74-da0f4839bed6"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "fcefabc7-274e-36d3-a964-c7ce4909863c",
+        "instanceIdentifier": "7f98a238-01a2-1000-0d57-a36eef4fc336",
+        "source": {
+          "id": "c5f365fd-84a0-33fd-a68b-040bde4935a3",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Connect Coinbase WebSocket",
+          "comments": "",
+          "instanceIdentifier": "7f98a195-01a2-1000-95e1-d3b1b58e03ee"
+        },
+        "destination": {
+          "id": "866c2052-0e7c-3f31-b8f8-3807cec774bd",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Build subscribe message",
+          "comments": "",
+          "instanceIdentifier": "7f98a1a5-01a2-1000-3bba-6dddf710a8bd"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "connected"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "74443d4f-8de5-30b6-a8da-d3ee979b57a6",
+        "instanceIdentifier": "7f98a27c-01a2-1000-e797-1edef426e914",
+        "source": {
+          "id": "a018d102-0e96-30f2-8b2b-6d29a6d1c373",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Route trades",
+          "comments": "",
+          "instanceIdentifier": "7f98a1df-01a2-1000-9785-e9649867ac59"
+        },
+        "destination": {
+          "id": "727b8ff7-ab5e-3ccb-982f-958a8abb42e5",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Build trade record",
+          "comments": "",
+          "instanceIdentifier": "7f98a1ef-01a2-1000-c9db-09ac1d6749ab"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "trade"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "d01fdab2-d48a-38c8-92aa-417e1c4f7a80",
+        "instanceIdentifier": "7f98a25d-01a2-1000-398a-81a688a36f89",
+        "source": {
+          "id": "c5f365fd-84a0-33fd-a68b-040bde4935a3",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Connect Coinbase WebSocket",
+          "comments": "",
+          "instanceIdentifier": "7f98a195-01a2-1000-95e1-d3b1b58e03ee"
+        },
+        "destination": {
+          "id": "560ee16d-9811-3615-b0ae-5884a50d426b",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
           "name": "Extract message fields",
           "comments": "",
-          "instanceIdentifier": "3cacded8-01a2-1000-5741-7d465b7723d9"
+          "instanceIdentifier": "7f98a1c0-01a2-1000-62dc-6868819ea0e6"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -1022,26 +1185,60 @@
         "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
         "loadBalanceCompression": "DO_NOT_COMPRESS",
         "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       },
       {
-        "identifier": "e8607cf4-1ea2-3478-8e50-db9738b06122",
-        "instanceIdentifier": "3cacdf1e-01a2-1000-2ff5-eaf5ada9f4d1",
+        "identifier": "ba27f683-9e37-377d-9440-f0589588d122",
+        "instanceIdentifier": "7f98a255-01a2-1000-ee14-0188227867d7",
         "source": {
-          "id": "d2e8cc4b-fc36-345a-8330-060d63d6d296",
+          "id": "866c2052-0e7c-3f31-b8f8-3807cec774bd",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Extract message fields",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Build subscribe message",
           "comments": "",
-          "instanceIdentifier": "3cacded8-01a2-1000-5741-7d465b7723d9"
+          "instanceIdentifier": "7f98a1a5-01a2-1000-3bba-6dddf710a8bd"
         },
         "destination": {
-          "id": "d28f6ac3-937f-396b-ac12-6545a50bcb80",
+          "id": "57a26e55-40d8-3705-b9b3-a8293bab0865",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Send subscribe message",
+          "comments": "",
+          "instanceIdentifier": "7f98a1b3-01a2-1000-47f7-3982c10f1f9d"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "6715d319-9d6a-3c6a-9334-1faf5ffec723",
+        "instanceIdentifier": "7f98a265-01a2-1000-d7fb-dd271b14afcb",
+        "source": {
+          "id": "560ee16d-9811-3615-b0ae-5884a50d426b",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
+          "name": "Extract message fields",
+          "comments": "",
+          "instanceIdentifier": "7f98a1c0-01a2-1000-62dc-6868819ea0e6"
+        },
+        "destination": {
+          "id": "a018d102-0e96-30f2-8b2b-6d29a6d1c373",
+          "type": "PROCESSOR",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
           "name": "Route trades",
           "comments": "",
-          "instanceIdentifier": "3cacdedd-01a2-1000-9b3b-0259d86b274f"
+          "instanceIdentifier": "7f98a1df-01a2-1000-9785-e9649867ac59"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -1057,128 +1254,26 @@
         "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
         "loadBalanceCompression": "DO_NOT_COMPRESS",
         "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       },
       {
-        "identifier": "31c29dc5-9c9a-39d4-bc02-517cdf6d2b29",
-        "instanceIdentifier": "3cacdf3b-01a2-1000-49bf-395111053222",
+        "identifier": "e87bc34a-fe29-3409-9889-05f5d5b6305a",
+        "instanceIdentifier": "7f98a275-01a2-1000-5f34-1288fa986ce5",
         "source": {
-          "id": "a1fc05f1-1468-3bb0-815c-2d8ebf83e60d",
+          "id": "560ee16d-9811-3615-b0ae-5884a50d426b",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Publish crypto_trades",
-          "comments": "",
-          "instanceIdentifier": "3cacdf03-01a2-1000-38d0-8dda778cc4b6"
-        },
-        "destination": {
-          "id": "a1fc05f1-1468-3bb0-815c-2d8ebf83e60d",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Publish crypto_trades",
-          "comments": "",
-          "instanceIdentifier": "3cacdf03-01a2-1000-38d0-8dda778cc4b6"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "failure"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "d367e09f-b33c-3878-996c-20b602761619",
-        "instanceIdentifier": "3cacdf28-01a2-1000-e0f8-b7e7443e0a54",
-        "source": {
-          "id": "d28f6ac3-937f-396b-ac12-6545a50bcb80",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Route trades",
-          "comments": "",
-          "instanceIdentifier": "3cacdedd-01a2-1000-9b3b-0259d86b274f"
-        },
-        "destination": {
-          "id": "fb23b31e-98ab-3fea-a480-523cf1d3d57e",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Keep trade attributes",
-          "comments": "",
-          "instanceIdentifier": "3cacdee9-01a2-1000-d0cc-54a4620ef22e"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "trade"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "c91f0a67-ad45-384e-989b-1096c1db4e99",
-        "instanceIdentifier": "3cacdf36-01a2-1000-f84a-c7781039d7fd",
-        "source": {
-          "id": "fb23b31e-98ab-3fea-a480-523cf1d3d57e",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Keep trade attributes",
-          "comments": "",
-          "instanceIdentifier": "3cacdee9-01a2-1000-d0cc-54a4620ef22e"
-        },
-        "destination": {
-          "id": "16ce8d3d-3e83-39b8-ab2b-deedefdc1b3a",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Publish dlq",
-          "comments": "",
-          "instanceIdentifier": "3cacdf09-01a2-1000-ba95-b3acacc38b8c"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "failure"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "1defc092-d20c-3a1f-8eda-632db11968c7",
-        "instanceIdentifier": "3cacdf23-01a2-1000-b55f-bc366ac31a40",
-        "source": {
-          "id": "d2e8cc4b-fc36-345a-8330-060d63d6d296",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
           "name": "Extract message fields",
           "comments": "",
-          "instanceIdentifier": "3cacded8-01a2-1000-5741-7d465b7723d9"
+          "instanceIdentifier": "7f98a1c0-01a2-1000-62dc-6868819ea0e6"
         },
         "destination": {
-          "id": "16ce8d3d-3e83-39b8-ab2b-deedefdc1b3a",
+          "id": "2197fdda-152a-3851-89a2-e9c917f229b2",
           "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
+          "groupId": "0e789bfb-602e-3e97-83fd-a043df8086cd",
           "name": "Publish dlq",
           "comments": "",
-          "instanceIdentifier": "3cacdf09-01a2-1000-ba95-b3acacc38b8c"
+          "instanceIdentifier": "7f98a222-01a2-1000-6003-2a94382348fe"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -1193,458 +1288,25 @@
         "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
         "loadBalanceCompression": "DO_NOT_COMPRESS",
         "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "7868a9e9-4ab4-34fe-aa49-9fd316c5be2f",
-        "instanceIdentifier": "3cacdf0f-01a2-1000-c1b2-4e15b43f27a0",
-        "source": {
-          "id": "5126d383-7970-3cab-b338-a401c9319cc8",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Connect Coinbase WebSocket",
-          "comments": "",
-          "instanceIdentifier": "3cacdec9-01a2-1000-621b-ee84b0abec4b"
-        },
-        "destination": {
-          "id": "e4fe0246-b848-302c-940e-10f40ec67e0b",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Build subscribe message",
-          "comments": "",
-          "instanceIdentifier": "3cacdece-01a2-1000-9abd-905fbfbc7a8a"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "connected"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "8f8043a8-091c-3a8b-9b73-1f06a89ef7de",
-        "instanceIdentifier": "3cacdf31-01a2-1000-86b5-71893f14cd28",
-        "source": {
-          "id": "fb23b31e-98ab-3fea-a480-523cf1d3d57e",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Keep trade attributes",
-          "comments": "",
-          "instanceIdentifier": "3cacdee9-01a2-1000-d0cc-54a4620ef22e"
-        },
-        "destination": {
-          "id": "a1fc05f1-1468-3bb0-815c-2d8ebf83e60d",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Publish crypto_trades",
-          "comments": "",
-          "instanceIdentifier": "3cacdf03-01a2-1000-38d0-8dda778cc4b6"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "success"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "4f79f4e0-88b2-3462-854c-6609e7b79a38",
-        "instanceIdentifier": "3cacdf2d-01a2-1000-b2ac-dab42c0e0e42",
-        "source": {
-          "id": "d28f6ac3-937f-396b-ac12-6545a50bcb80",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Route trades",
-          "comments": "",
-          "instanceIdentifier": "3cacdedd-01a2-1000-9b3b-0259d86b274f"
-        },
-        "destination": {
-          "id": "16ce8d3d-3e83-39b8-ab2b-deedefdc1b3a",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Publish dlq",
-          "comments": "",
-          "instanceIdentifier": "3cacdf09-01a2-1000-ba95-b3acacc38b8c"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "invalid"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "ac38ac64-ee93-3c14-9ec1-d6ab23fd99df",
-        "instanceIdentifier": "3cacdf15-01a2-1000-34c4-978c6dc98617",
-        "source": {
-          "id": "e4fe0246-b848-302c-940e-10f40ec67e0b",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Build subscribe message",
-          "comments": "",
-          "instanceIdentifier": "3cacdece-01a2-1000-9abd-905fbfbc7a8a"
-        },
-        "destination": {
-          "id": "189db50a-8c06-39ac-9b49-5773552ee038",
-          "type": "PROCESSOR",
-          "groupId": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8",
-          "name": "Send subscribe message",
-          "comments": "",
-          "instanceIdentifier": "3cacded4-01a2-1000-3798-30d56f16ecc1"
-        },
-        "labelIndex": 1,
-        "zIndex": 0,
-        "selectedRelationships": [
-          "success"
-        ],
-        "backPressureObjectThreshold": 10000,
-        "backPressureDataSizeThreshold": "1 GB",
-        "flowFileExpiration": "0 sec",
-        "prioritizers": [],
-        "bends": [],
-        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
-        "loadBalanceCompression": "DO_NOT_COMPRESS",
-        "componentType": "CONNECTION",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       }
     ],
     "labels": [],
     "funnels": [],
     "controllerServices": [
       {
-        "identifier": "6fa0d427-5ea5-3e3a-8247-5499370595e2",
-        "instanceIdentifier": "3cacdec2-01a2-1000-1817-0e541e0e2c5d",
-        "name": "Kafka",
-        "comments": "",
-        "type": "org.apache.nifi.kafka.service.Kafka3ConnectionService",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-kafka-3-service-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "ack.wait.time": "5 sec",
-          "sasl.username": null,
-          "max.poll.records": "10000",
-          "bootstrap.servers": "kafka:29092",
-          "sasl.kerberos.service.name": null,
-          "security.protocol": "PLAINTEXT",
-          "SSL Context Service": null,
-          "sasl.mechanism": "GSSAPI",
-          "isolation.level": "read_committed",
-          "oauth2-access-token-provider-service": null,
-          "max.block.ms": "5 sec",
-          "kerberos-user-service": null,
-          "default.api.timeout.ms": "60 sec"
-        },
-        "propertyDescriptors": {
-          "ack.wait.time": {
-            "name": "ack.wait.time",
-            "displayName": "Acknowledgment Wait Time",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "sasl.username": {
-            "name": "sasl.username",
-            "displayName": "SASL Username",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "max.poll.records": {
-            "name": "max.poll.records",
-            "displayName": "Max Poll Records",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "bootstrap.servers": {
-            "name": "bootstrap.servers",
-            "displayName": "Bootstrap Servers",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "sasl.kerberos.service.name": {
-            "name": "sasl.kerberos.service.name",
-            "displayName": "Kerberos Service Name",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "security.protocol": {
-            "name": "security.protocol",
-            "displayName": "Security Protocol",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "SSL Context Service": {
-            "name": "SSL Context Service",
-            "displayName": "SSL Context Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "sasl.mechanism": {
-            "name": "sasl.mechanism",
-            "displayName": "SASL Mechanism",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "isolation.level": {
-            "name": "isolation.level",
-            "displayName": "Transaction Isolation Level",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "oauth2-access-token-provider-service": {
-            "name": "oauth2-access-token-provider-service",
-            "displayName": "OAuth2 Access Token Provider Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "max.block.ms": {
-            "name": "max.block.ms",
-            "displayName": "Max Metadata Wait Time",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "kerberos-user-service": {
-            "name": "kerberos-user-service",
-            "displayName": "Kerberos User Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "sasl.password": {
-            "name": "sasl.password",
-            "displayName": "SASL Password",
-            "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
-          },
-          "default.api.timeout.ms": {
-            "name": "default.api.timeout.ms",
-            "displayName": "Client Timeout",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          }
-        },
-        "controllerServiceApis": [
-          {
-            "type": "org.apache.nifi.kafka.service.api.KafkaConnectionService",
-            "bundle": {
-              "group": "org.apache.nifi",
-              "artifact": "nifi-kafka-service-api-nar",
-              "version": "2.6.0"
-            }
-          }
-        ],
-        "scheduledState": "DISABLED",
-        "bulletinLevel": "WARN",
-        "componentType": "CONTROLLER_SERVICE",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "511abd26-b87e-39d1-8c97-84cf114f387c",
-        "instanceIdentifier": "3cacdebb-01a2-1000-47e7-1849851bb948",
-        "name": "Coinbase WebSocket client",
-        "comments": "",
-        "type": "org.apache.nifi.websocket.jetty.JettyWebSocketClient",
-        "bundle": {
-          "group": "org.apache.nifi",
-          "artifact": "nifi-websocket-services-jetty-nar",
-          "version": "2.6.0"
-        },
-        "properties": {
-          "Max Binary Message Size": "64 kb",
-          "Connection Attempt Count": "3",
-          "Connection Timeout": "3 sec",
-          "Idle Timeout": "0 sec",
-          "SSL Context Service": "da97a86f-c744-348d-b3b6-beec75473f08",
-          "WebSocket URI": "wss://ws-feed.exchange.coinbase.com",
-          "Username": null,
-          "HTTP Proxy Port": null,
-          "Input Buffer Size": "4 kb",
-          "HTTP Proxy Host": null,
-          "Session Maintenance Interval": "10 sec",
-          "Max Text Message Size": "64 kb",
-          "Authentication Header Charset": "US-ASCII"
-        },
-        "propertyDescriptors": {
-          "Custom Authorization": {
-            "name": "Custom Authorization",
-            "displayName": "Custom Authorization",
-            "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
-          },
-          "Max Binary Message Size": {
-            "name": "Max Binary Message Size",
-            "displayName": "Max Binary Message Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Connection Attempt Count": {
-            "name": "Connection Attempt Count",
-            "displayName": "Connection Attempt Count",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Connection Timeout": {
-            "name": "Connection Timeout",
-            "displayName": "Connection Timeout",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Idle Timeout": {
-            "name": "Idle Timeout",
-            "displayName": "Idle Timeout",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "SSL Context Service": {
-            "name": "SSL Context Service",
-            "displayName": "SSL Context Service",
-            "identifiesControllerService": true,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "WebSocket URI": {
-            "name": "WebSocket URI",
-            "displayName": "WebSocket URI",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Username": {
-            "name": "Username",
-            "displayName": "Username",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "HTTP Proxy Port": {
-            "name": "HTTP Proxy Port",
-            "displayName": "HTTP Proxy Port",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Input Buffer Size": {
-            "name": "Input Buffer Size",
-            "displayName": "Input Buffer Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "HTTP Proxy Host": {
-            "name": "HTTP Proxy Host",
-            "displayName": "HTTP Proxy Host",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Session Maintenance Interval": {
-            "name": "Session Maintenance Interval",
-            "displayName": "Session Maintenance Interval",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Max Text Message Size": {
-            "name": "Max Text Message Size",
-            "displayName": "Max Text Message Size",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          },
-          "Password": {
-            "name": "Password",
-            "displayName": "Password",
-            "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
-          },
-          "Authentication Header Charset": {
-            "name": "Authentication Header Charset",
-            "displayName": "Authentication Header Charset",
-            "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
-          }
-        },
-        "controllerServiceApis": [
-          {
-            "type": "org.apache.nifi.websocket.WebSocketClientService",
-            "bundle": {
-              "group": "org.apache.nifi",
-              "artifact": "nifi-websocket-services-api-nar",
-              "version": "2.6.0"
-            }
-          },
-          {
-            "type": "org.apache.nifi.websocket.WebSocketService",
-            "bundle": {
-              "group": "org.apache.nifi",
-              "artifact": "nifi-websocket-services-api-nar",
-              "version": "2.6.0"
-            }
-          }
-        ],
-        "scheduledState": "DISABLED",
-        "bulletinLevel": "WARN",
-        "componentType": "CONTROLLER_SERVICE",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
-      },
-      {
-        "identifier": "da97a86f-c744-348d-b3b6-beec75473f08",
-        "instanceIdentifier": "3cacdeb0-01a2-1000-0231-b1be095a97b0",
+        "identifier": "765df5da-5c4f-35f7-b35a-99587e17607e",
+        "instanceIdentifier": "7f98a152-01a2-1000-fe0f-e46570488248",
         "name": "Java truststore",
         "comments": "",
         "type": "org.apache.nifi.ssl.StandardSSLContextService",
         "bundle": {
           "group": "org.apache.nifi",
           "artifact": "nifi-ssl-context-service-nar",
-          "version": "2.6.0"
+          "version": "1.28.1"
         },
         "properties": {
-          "Truststore Type": "PKCS12",
+          "Truststore Type": "JKS",
           "SSL Protocol": "TLS",
           "Keystore Type": null,
           "Truststore Filename": "${JAVA_HOME}/lib/security/cacerts",
@@ -1655,29 +1317,25 @@
             "name": "Truststore Type",
             "displayName": "Truststore Type",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "SSL Protocol": {
             "name": "SSL Protocol",
             "displayName": "TLS Protocol",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Keystore Type": {
             "name": "Keystore Type",
             "displayName": "Keystore Type",
             "identifiesControllerService": false,
-            "sensitive": false,
-            "dynamic": false
+            "sensitive": false
           },
           "Truststore Filename": {
             "name": "Truststore Filename",
             "displayName": "Truststore Filename",
             "identifiesControllerService": false,
             "sensitive": false,
-            "dynamic": false,
             "resourceDefinition": {
               "cardinality": "SINGLE",
               "resourceTypes": [
@@ -1689,29 +1347,25 @@
             "name": "Keystore Password",
             "displayName": "Keystore Password",
             "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
+            "sensitive": true
           },
           "key-password": {
             "name": "key-password",
             "displayName": "Key Password",
             "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
+            "sensitive": true
           },
           "Truststore Password": {
             "name": "Truststore Password",
             "displayName": "Truststore Password",
             "identifiesControllerService": false,
-            "sensitive": true,
-            "dynamic": false
+            "sensitive": true
           },
           "Keystore Filename": {
             "name": "Keystore Filename",
             "displayName": "Keystore Filename",
             "identifiesControllerService": false,
             "sensitive": false,
-            "dynamic": false,
             "resourceDefinition": {
               "cardinality": "SINGLE",
               "resourceTypes": [
@@ -1722,35 +1376,158 @@
         },
         "controllerServiceApis": [
           {
-            "type": "org.apache.nifi.ssl.SSLContextProvider",
-            "bundle": {
-              "group": "org.apache.nifi",
-              "artifact": "nifi-standard-services-api-nar",
-              "version": "2.6.0"
-            }
-          },
-          {
             "type": "org.apache.nifi.ssl.SSLContextService",
             "bundle": {
               "group": "org.apache.nifi",
               "artifact": "nifi-standard-services-api-nar",
-              "version": "2.6.0"
+              "version": "1.28.1"
             }
           }
         ],
         "scheduledState": "DISABLED",
         "bulletinLevel": "WARN",
         "componentType": "CONTROLLER_SERVICE",
-        "groupIdentifier": "357c18e9-30c3-37a2-9b09-f4c673b8a1c8"
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
+      },
+      {
+        "identifier": "450cb89f-2e46-3992-b61b-48aaa5fe062b",
+        "instanceIdentifier": "7f98a181-01a2-1000-4b03-c8de29104b73",
+        "name": "Coinbase WebSocket client",
+        "comments": "",
+        "type": "org.apache.nifi.websocket.jetty.JettyWebSocketClient",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-websocket-services-jetty-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "max-binary-message-size": "64 kb",
+          "websocket-uri": "wss://ws-feed.exchange.coinbase.com",
+          "connection-timeout": "3 sec",
+          "proxy-port": null,
+          "ssl-context-service": "765df5da-5c4f-35f7-b35a-99587e17607e",
+          "user-name": null,
+          "session-maintenance-interval": "10 sec",
+          "connection-attempt-timeout": "3",
+          "proxy-host": null,
+          "authentication-charset": "US-ASCII",
+          "max-text-message-size": "64 kb",
+          "input-buffer-size": "4 kb"
+        },
+        "propertyDescriptors": {
+          "max-binary-message-size": {
+            "name": "max-binary-message-size",
+            "displayName": "Max Binary Message Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "ssl-context-service": {
+            "name": "ssl-context-service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false
+          },
+          "connection-attempt-timeout": {
+            "name": "connection-attempt-timeout",
+            "displayName": "Connection Attempt Count",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "proxy-host": {
+            "name": "proxy-host",
+            "displayName": "HTTP Proxy Host",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "authentication-charset": {
+            "name": "authentication-charset",
+            "displayName": "Authentication Header Charset",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "max-text-message-size": {
+            "name": "max-text-message-size",
+            "displayName": "Max Text Message Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "websocket-uri": {
+            "name": "websocket-uri",
+            "displayName": "WebSocket URI",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "connection-timeout": {
+            "name": "connection-timeout",
+            "displayName": "Connection Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "user-password": {
+            "name": "user-password",
+            "displayName": "User Password",
+            "identifiesControllerService": false,
+            "sensitive": true
+          },
+          "proxy-port": {
+            "name": "proxy-port",
+            "displayName": "HTTP Proxy Port",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "user-name": {
+            "name": "user-name",
+            "displayName": "User Name",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "session-maintenance-interval": {
+            "name": "session-maintenance-interval",
+            "displayName": "Session Maintenance Interval",
+            "identifiesControllerService": false,
+            "sensitive": false
+          },
+          "custom-authorization": {
+            "name": "custom-authorization",
+            "displayName": "Custom Authorization",
+            "identifiesControllerService": false,
+            "sensitive": true
+          },
+          "input-buffer-size": {
+            "name": "input-buffer-size",
+            "displayName": "Input Buffer Size",
+            "identifiesControllerService": false,
+            "sensitive": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.websocket.WebSocketService",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-websocket-services-api-nar",
+              "version": "1.28.1"
+            }
+          },
+          {
+            "type": "org.apache.nifi.websocket.WebSocketClientService",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-websocket-services-api-nar",
+              "version": "1.28.1"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "0e789bfb-602e-3e97-83fd-a043df8086cd"
       }
     ],
+    "variables": {},
     "defaultFlowFileExpiration": "0 sec",
     "defaultBackPressureObjectThreshold": 10000,
     "defaultBackPressureDataSizeThreshold": "1 GB",
-    "scheduledState": "ENABLED",
-    "executionEngine": "INHERITED",
-    "maxConcurrentTasks": 1,
-    "statelessFlowTimeout": "1 min",
     "flowFileConcurrency": "UNBOUNDED",
     "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
     "componentType": "PROCESS_GROUP"

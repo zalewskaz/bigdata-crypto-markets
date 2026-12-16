@@ -2,13 +2,11 @@
 # Further services (HDFS, Hive, Spark, HBase, Jupyter) will be added step by step.
 #
 #   docker compose up -d
-#   then import nifi/coinbase_trades.json in the NiFi UI (https://localhost:8443/nifi)
-#
-# Required in .env: NIFI_USERNAME, NIFI_PASSWORD (min. 12 characters), see .env.example.
+#   NiFi UI: http://localhost:8080/nifi
 
 services:
   kafka:
-    image: apache/kafka:3.9.1
+    image: apache/kafka:3.9.2
     container_name: kafka
     ports:
       - "9092:9092"   # access from the host (localhost:9092)
@@ -39,7 +37,7 @@ services:
     restart: unless-stopped
 
   kafka-init:
-    image: apache/kafka:3.9.1
+    image: apache/kafka:3.9.2
     container_name: kafka-init
     depends_on:
       kafka:
@@ -50,18 +48,16 @@ services:
     restart: "no"
 
   nifi:
-    image: apache/nifi:2.6.0
+    image: apache/nifi:1.28.1
     container_name: nifi
     ports:
-      - "8443:8443"   # UI: https://localhost:8443/nifi
+      - "8080:8080"   # UI: http://localhost:8080/nifi
     environment:
-      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME:?set NIFI_USERNAME in .env}
-      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:?set NIFI_PASSWORD in .env (min. 12 characters)}
-      NIFI_WEB_PROXY_HOST: localhost:8443
+      NIFI_WEB_HTTP_PORT: 8080   # plain HTTP without login, as in the course labs
       NIFI_JVM_HEAP_INIT: 1g
       NIFI_JVM_HEAP_MAX: 2g
     volumes:
-      # conf holds flow.json.gz, so the flow survives container re-creation
+      # conf holds the flow (flow.xml.gz / flow.json.gz), so the flow survives container re-creation
       - nifi-conf:/opt/nifi/nifi-current/conf
       - nifi-state:/opt/nifi/nifi-current/state
       - nifi-database:/opt/nifi/nifi-current/database_repository

@@ -147,7 +147,7 @@ The system runs locally in Docker Compose. Currently it consists of Kafka and Ni
 
 ### Configuration
 
-Copy `.env.example` to `.env` and fill in the values: the Alpha Vantage API key and the NiFi login and password (the password must have at least 12 characters). The `.env` file is not stored in the repository.
+Copy `.env.example` to `.env` and fill in the Alpha Vantage API key. The `.env` file is not stored in the repository.
 
 ### Starting the containers
 
@@ -162,12 +162,12 @@ The `kafka-init` service creates the Kafka topics (`crypto_trades`, `crypto_pric
 
 The trade ingestion flow is stored in `nifi/coinbase_trades.json`.
 
-1. Open <https://localhost:8443/nifi> (accept the self-signed certificate warning) and log in with the credentials from `.env`.
-2. Drag the **Process Group** icon from the top toolbar onto the canvas, click the import icon next to the name field and select `nifi/coinbase_trades.json`.
-3. Right-click the imported group, choose **Controller Services**, open the `Java truststore` service and set **Truststore Password** to `changeit` (the default password of the Java truststore; sensitive values are not exported with the flow).
+1. Open <http://localhost:8080/nifi> (NiFi 1.28, no login).
+2. Drag the **Process Group** icon from the top toolbar onto the canvas, click the upload icon next to the name field and select `nifi/coinbase_trades.json`.
+3. Right-click the imported group, choose **Configure → Controller Services**, open the `Java truststore` service and set **Truststore Password** to `changeit` (the default password of the Java truststore; sensitive values are not exported with the flow).
 4. Right-click the group and choose **Enable all controller services**, then **Start**.
 
-The flow connects to the Coinbase WebSocket, subscribes to the `matches` channel for BTC-USD and ETH-USD, keeps the seven trade attributes and publishes each trade to the `crypto_trades` topic with the trading pair as the key. Invalid messages are sent to `dlq`.
+The flow connects to the Coinbase WebSocket and subscribes to the `matches` channel for BTC-USD and ETH-USD. `EvaluateJsonPath` extracts the message fields into attributes, `RouteOnAttribute` keeps only trades (`type` = `match`), `ReplaceText` builds a record with the seven trade attributes and `PublishKafka_2_6` publishes it to the `crypto_trades` topic with the trading pair as the key. Messages that are not valid JSON are sent to `dlq`.
 
 ### Checking the result
 
