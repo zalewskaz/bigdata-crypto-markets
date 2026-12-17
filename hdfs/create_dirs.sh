@@ -6,7 +6,13 @@ hdfs dfsadmin -safemode wait
 hdfs dfs -mkdir -p /data/raw/coinbase_trades
 hdfs dfs -mkdir -p /data/raw/coinbase_prices
 hdfs dfs -mkdir -p /data/raw/alphavantage
-# NiFi writes to HDFS as user "nifi"
 hdfs dfs -chown -R nifi /data/raw
+
+hdfs dfs -mkdir -p /data/processed
+hdfs dfs -chown spark /data/processed
+
+hdfs dfs -mkdir -p /tmp /user/hive/warehouse
+hdfs dfs -chmod 1777 /tmp
+hdfs dfs -chown -R hive /user/hive
 
 hdfs dfs -ls -R /data

@@ -1,16 +1,9 @@
-# Local runtime: Kafka (KRaft, single node), NiFi, HDFS.
-# Further services (Hive, Spark, HBase, Jupyter) will be added step by step.
-#
-#   docker compose up -d
-#   NiFi UI:     http://localhost:8080/nifi
-#   HDFS UI:     http://localhost:9870
-
 services:
   kafka:
     image: apache/kafka:3.9.2
     container_name: kafka
     ports:
-      - "9092:9092"   # access from the host (localhost:9092)
+      - "9092:9092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -50,15 +43,15 @@ services:
 
   namenode:
     image: apache/hadoop:3.4.1
-    platform: linux/amd64   # no arm64 image, runs emulated on Apple Silicon
+    platform: linux/amd64
     container_name: namenode
     hostname: namenode
     user: root
     command: ["hdfs", "namenode"]
     ports:
-      - "9870:9870"   # UI: http://localhost:9870
+      - "9870:9870"
     environment:
-      ENSURE_NAMENODE_DIR: /hadoop/namenode/current   # formats HDFS on the first start
+      ENSURE_NAMENODE_DIR: /hadoop/namenode/current
       HDFS_NAMENODE_OPTS: "-Xmx512m"
     volumes:
       - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
@@ -110,13 +103,12 @@ services:
     image: apache/nifi:1.28.1
     container_name: nifi
     ports:
-      - "8080:8080"   # UI: http://localhost:8080/nifi
+      - "8080:8080"
     environment:
-      NIFI_WEB_HTTP_PORT: 8080   # plain HTTP without login, as in the course labs
+      NIFI_WEB_HTTP_PORT: 8080
       NIFI_JVM_HEAP_INIT: 1g
       NIFI_JVM_HEAP_MAX: 2g
     volumes:
-      # conf holds the flow (flow.xml.gz / flow.json.gz), so the flow survives container re-creation
       - nifi-conf:/opt/nifi/nifi-current/conf
       - nifi-state:/opt/nifi/nifi-current/state
       - nifi-database:/opt/nifi/nifi-current/database_repository
@@ -124,10 +116,43 @@ services:
       - nifi-content:/opt/nifi/nifi-current/content_repository
       - nifi-provenance:/opt/nifi/nifi-current/provenance_repository
       - nifi-logs:/opt/nifi/nifi-current/logs
-      # Hadoop client config for PutHDFS
       - ./hadoop:/opt/nifi/hadoop-conf:ro
     depends_on:
       kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  spark:
+    image: apache/spark:3.5.6-python3
+    container_name: spark
+    user: root
+    command: ["sleep", "infinity"]
+    environment:
+      HADOOP_CONF_DIR: /opt/hadoop-conf
+      HADOOP_USER_NAME: spark
+    volumes:
+      - ./hadoop:/opt/hadoop-conf:ro
+      - ./spark:/opt/spark-apps
+      - spark-ivy:/root/.ivy2
+    depends_on:
+      - namenode
+    restart: unless-stopped
+
+  hive:
+    image: apache/hive:4.1.0
+    container_name: hive
+    environment:
+      SERVICE_NAME: hiveserver2
+      SERVICE_OPTS: "-Xmx1g -Dhive.metastore.warehouse.dir=/user/hive/warehouse -Dhive.exec.scratchdir=/tmp/hive -Dhive.user.install.directory=/user/hive -Djavax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/opt/hive/data/warehouse/metastore_db;create=true"
+    ports:
+      - "10002:10002"
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./hive:/opt/hive-scripts:ro
+      - hive-metastore:/opt/hive/data/warehouse
+    depends_on:
+      namenode:
         condition: service_healthy
     restart: unless-stopped
 
@@ -142,3 +167,5 @@ volumes:
   nifi-content:
   nifi-provenance:
   nifi-logs:
+  spark-ivy:
+  hive-metastore:
