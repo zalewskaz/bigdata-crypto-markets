@@ -23,7 +23,7 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
     healthcheck:
-      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      test: [ "CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1" ]
       interval: 10s
       timeout: 10s
       retries: 12
@@ -38,7 +38,7 @@ services:
         condition: service_healthy
     volumes:
       - ./kafka:/scripts:ro
-    entrypoint: ["sh", "/scripts/create_topics.sh"]
+    entrypoint: [ "sh", "/scripts/create_topics.sh" ]
     restart: "no"
 
   namenode:
@@ -47,7 +47,7 @@ services:
     container_name: namenode
     hostname: namenode
     user: root
-    command: ["hdfs", "namenode"]
+    command: [ "hdfs", "namenode" ]
     ports:
       - "9870:9870"
     environment:
@@ -58,7 +58,7 @@ services:
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - hdfs-namenode:/hadoop/namenode
     healthcheck:
-      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF"]
+      test: [ "CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF" ]
       interval: 15s
       timeout: 30s
       retries: 20
@@ -71,7 +71,7 @@ services:
     container_name: datanode
     hostname: datanode
     user: root
-    command: ["hdfs", "datanode"]
+    command: [ "hdfs", "datanode" ]
     environment:
       HDFS_DATANODE_OPTS: "-Xmx512m"
     volumes:
@@ -96,7 +96,7 @@ services:
       - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - ./hdfs:/scripts:ro
-    command: ["sh", "/scripts/create_dirs.sh"]
+    command: [ "sh", "/scripts/create_dirs.sh" ]
     restart: "no"
 
   nifi:
@@ -108,6 +108,7 @@ services:
       NIFI_WEB_HTTP_PORT: 8080
       NIFI_JVM_HEAP_INIT: 1g
       NIFI_JVM_HEAP_MAX: 2g
+      ALPHAVANTAGE_API_KEY: ${ALPHAVANTAGE_API_KEY}
     volumes:
       - nifi-conf:/opt/nifi/nifi-current/conf
       - nifi-state:/opt/nifi/nifi-current/state
@@ -126,7 +127,7 @@ services:
     image: apache/spark:3.5.6-python3
     container_name: spark
     user: root
-    command: ["sleep", "infinity"]
+    command: [ "sleep", "infinity" ]
     environment:
       HADOOP_CONF_DIR: /opt/hadoop-conf
       HADOOP_USER_NAME: spark
