@@ -1,39 +1,39 @@
-# Tests: HDFS
+# HDFS tests
 
 ## HDFS is running
 
-**Goal:** We want to check if the namenode is running and if the datanode is connected to it, because without a datanode HDFS cannot store any files.
+Goal: check if the namenode works and the datanode is connected to it. Without a datanode HDFS can't store anything.
 
-**Steps:** We run the `hdfs dfsadmin -report` command, which shows the state of HDFS. We also open the HDFS web UI at <http://localhost:9870>, where the **Summary** section shows the number of live datanodes.
+Steps: we run `hdfs dfsadmin -report` and also look at the web UI at <http://localhost:9870> (Summary section).
 ```bash
 docker compose exec namenode hdfs dfsadmin -report | head -20
 ```
 
-**Expected result:** The report should show the available disk space and no missing or corrupt blocks. The web UI should show one live datanode.
+Expected result: the report shows free space and no missing or corrupt blocks, the web UI shows one live datanode.
 
-**Confirmation**:
+Confirmation:
 
 ![HDFS report](img/hdfs_report.png)
 
-The report shows 452 GB of configured capacity, about 72 MB used by our data, and 0 missing or corrupt blocks.
+452 GB of capacity, about 72 MB used by our data, 0 missing and 0 corrupt blocks.
 
 ![HDFS web UI](img/hdfs_web_ui.png)
 
-In the web UI we can see `Live Nodes: 1` and `Dead Nodes: 0`, so the datanode is connected and HDFS is working.
+`Live Nodes: 1` and `Dead Nodes: 0`, so the datanode is connected.
 
 ## Raw zone directories are created
 
-**Goal:** When the system starts, the hdfs service runs our script `hdfs/create_dirs.sh`. It should create the directories for the raw data of every source and give them to the `nifi` user, because NiFi writes to HDFS as this user. We want to check that this worked.
+Goal: at start the `hdfs-init` service runs our script `hdfs/create_dirs.sh`. It should create a directory for the raw data of each source and give it to the `nifi` user, because NiFi writes to HDFS as this user.
 
-**Steps:** We list the `/data/raw` directory.
+Steps:
 ```bash
 docker compose exec namenode hdfs dfs -ls /data/raw
 ```
 
-**Expected result:** There should be three directories: `alphavantage`, `coinbase_prices` and `coinbase_trades`, and their owner should be `nifi`.
+Expected result: three directories, `alphavantage`, `coinbase_prices` and `coinbase_trades`, owned by `nifi`.
 
-**Confirmation**:
+Confirmation:
 
 ![HDFS directories](img/hdfs_directories.png)
 
-All three directories exist and belong to `nifi`.
+All three are there and belong to `nifi`.
