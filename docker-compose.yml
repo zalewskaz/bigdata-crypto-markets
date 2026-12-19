@@ -142,6 +142,7 @@ services:
   hive:
     image: apache/hive:4.1.0
     container_name: hive
+    entrypoint: [ "sh", "-c", "rm -f /opt/hive/conf/hiveserver2.pid && exec /entrypoint.sh" ]
     environment:
       SERVICE_NAME: hiveserver2
       SERVICE_OPTS: "-Xmx1g -Dhive.metastore.warehouse.dir=/user/hive/warehouse -Dhive.exec.scratchdir=/tmp/hive -Dhive.user.install.directory=/user/hive -Djavax.jdo.option.ConnectionURL=jdbc:derby:;databaseName=/opt/hive/data/warehouse/metastore_db;create=true"
