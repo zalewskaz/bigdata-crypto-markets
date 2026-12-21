@@ -5,7 +5,9 @@ hdfs dfsadmin -safemode wait
 
 hdfs dfs -mkdir -p /data/raw/coinbase_trades
 hdfs dfs -mkdir -p /data/raw/coinbase_prices
-hdfs dfs -mkdir -p /data/raw/alphavantage
+hdfs dfs -mkdir -p /data/raw/alphavantage_market_weekly
+hdfs dfs -mkdir -p /data/raw/alphavantage_market_daily
+hdfs dfs -mkdir -p /data/raw/alphavantage_fed_rate
 hdfs dfs -chown -R nifi /data/raw
 
 hdfs dfs -mkdir -p /data/processed

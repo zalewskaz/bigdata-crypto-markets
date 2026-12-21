@@ -23,6 +23,7 @@ clean = (
     .dropDuplicates(["product_id", "trade_id"])
 )
 
+clean.cache()
 raw_count = raw.count()
 clean_count = clean.count()
 print("raw records:", raw_count)
@@ -30,5 +31,6 @@ print("clean records:", clean_count)
 print("removed records:", raw_count - clean_count)
 
 clean.write.mode("overwrite").partitionBy("day", "product_id").parquet(OUT_PATH)
+clean.unpersist()
 
 spark.stop()

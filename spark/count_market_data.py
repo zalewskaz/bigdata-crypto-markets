@@ -2,9 +2,9 @@ from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.appName("count_market_data").getOrCreate()
 
-weekly = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage/market_weekly/*/*.avro")
-daily = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage/market_daily/*/*.avro")
-fed = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage/fed_rate/*/*.avro")
+weekly = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage_market_weekly/*/*.avro")
+daily = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage_market_daily/*/*.avro")
+fed = spark.read.format("avro").load("hdfs://namenode:8020/data/raw/alphavantage_fed_rate/*/*.avro")
 
 
 def count_by_symbol(df):
