@@ -21,19 +21,19 @@ Confirmation:
 
 `Live Nodes: 1` and `Dead Nodes: 0`, so the datanode is connected.
 
-## Raw zone directories are created
+## Directories are created
 
-Goal: at start the `hdfs-init` service runs our script `hdfs/create_dirs.sh`. It should create a directory for the raw data of each source and give it to the `nifi` user, because NiFi writes to HDFS as this user.
+Goal: at start the `hdfs-init` service runs our script `hdfs/create_dirs.sh`. It should create a directory for the raw data of each source and give it to the `nifi` user, because NiFi writes to HDFS as this user. It also creates `/data/processed` for Spark and `/user/hive` for Hive, each with its own owner.
 
 Steps:
 ```bash
-docker compose exec namenode hdfs dfs -ls /data/raw
+docker compose exec namenode hdfs dfs -ls /data/raw /data/processed /user/hive
 ```
 
-Expected result: three directories, `alphavantage`, `coinbase_prices` and `coinbase_trades`, owned by `nifi`.
+Expected result: in `/data/raw` five directories owned by `nifi`: `alphavantage_fed_rate`, `alphavantage_market_daily`, `alphavantage_market_weekly`, `coinbase_prices` and `coinbase_trades`. Directories in `/data/processed` belong to `spark` and `/user/hive/warehouse` belongs to `hive`.
 
 Confirmation:
 
 ![HDFS directories](img/hdfs_directories.png)
 
-All three are there and belong to `nifi`.
+All five raw directories are there and belong to `nifi`. In `/data/processed` Spark already made one directory for each cleaned dataset, all owned by `spark`. In `/user/hive` there is `warehouse` and `hive`, which Hive made for itself at the first start. Both belong to `hive`.

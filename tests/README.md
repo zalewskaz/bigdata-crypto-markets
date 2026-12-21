@@ -8,4 +8,6 @@ Here are the functional tests of our system, one file for each component. Every 
 | [02_nifi_coinbase_trades.md](02_nifi_coinbase_trades.md) | NiFi, Coinbase to Kafka | 3 |
 | [03_hdfs.md](03_hdfs.md) | HDFS | 2 |
 | [04_nifi_kafka_to_hdfs.md](04_nifi_kafka_to_hdfs.md) | NiFi, trades from Kafka to HDFS | 3 |
-| [05_nifi_alpha_vantage.md](05_nifi_alpha_vantage.md) | NiFi, Alpha Vantage to Kafka and HDFS | 4 |
+| [05_nifi_alpha_vantage.md](05_nifi_alpha_vantage.md) | NiFi, Alpha Vantage to Kafka and HDFS | 5 |
+| [06_nifi_coinbase_prices.md](06_nifi_coinbase_prices.md) | NiFi, Coinbase daily candles | 2 |
+| [07_spark_hive_hbase.md](07_spark_hive_hbase.md) | Spark, Hive and HBase | 8 |

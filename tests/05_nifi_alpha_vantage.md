@@ -40,10 +40,11 @@ Goal: check if the records are saved in HDFS as Avro files, in a separate direct
 
 Steps:
 ```bash
-docker compose exec namenode hdfs dfs -ls -R /data/raw/alphavantage
+docker compose exec namenode hdfs dfs -ls -R /data/raw/alphavantage_market_weekly \
+  /data/raw/alphavantage_market_daily /data/raw/alphavantage_fed_rate
 ```
 
-Expected result: directories `fed_rate`, `market_daily` and `market_weekly`, each with a day directory and files named `<dataset>_<yyyyMMdd_HHmmss>_<id>.avro`.
+Expected result: directories `alphavantage_market_weekly`, `alphavantage_market_daily` and `alphavantage_fed_rate`, each with day directories and files named `<dataset>_<yyyyMMdd_HHmmss>_<id>.avro`.
 
 Confirmation:
 
@@ -69,3 +70,30 @@ Confirmation:
 ![record counts](img/av_counts.png)
 
 The numbers match the ones from Kafka, also per symbol (weekly GLD 1152, QQQ 1415, SPY 1415, daily 100 each), so no records were lost.
+
+## An error from Alpha Vantage goes to dlq
+
+Goal: when Alpha Vantage does not send data, it still answers with status 200, but with a JSON message instead of prices, for example `"Note"` or `"Information"` when the daily limit is used up, or `"Error Message"` for a wrong request. `Check response` should find such answers and send them to `dlq` instead of `market_data`.
+
+Steps: before the test there were 4 messages in `dlq`. In NiFi we went into `crypto_pipeline` and then `alpha_vantage`, and in `Daily trigger` we changed the text to a request for a symbol that does not exist:
+```
+function=TIME_SERIES_DAILY&symbol=XXXXX
+```
+We ran `Daily trigger` once (Run Once) and then put the old text back. After that we checked `dlq`.
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic dlq
+docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
+  --topic dlq --partition 0 --offset 4 --max-messages 1 --property print.key=true
+```
+
+Expected result: `Publish dlq` gets 1 message, there are 5 messages in `dlq` and the new one is the error from Alpha Vantage with the key `alpha_vantage`.
+
+Confirmation:
+
+![Publish dlq in NiFi](img/nifi_av_dlq.png)
+
+![dlq offset](img/av_dlq_offset.png)
+
+![error in dlq](img/av_dlq_message.png)
+
+`Publish dlq` got 1 message (152 bytes) and the offset of `dlq` went from 4 to 5. The new message has the key `alpha_vantage` and contains `"Error Message": "Invalid API call..."`, so `Check response` recognized that the answer has no data. Nothing went to `market_data`.
