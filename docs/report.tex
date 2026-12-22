@@ -1,0 +1,1214 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amssymb}\DeclareUnicodeCharacter{2713}{\checkmark}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Cryptocurrencies and Traditional Markets},
+  pdfauthor={Hanna Szczerbińska; Zuzanna Zalewska},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Cryptocurrencies and Traditional Markets}
+\author{Hanna Szczerbińska \and Zuzanna Zalewska}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+}
+\section{Introduction}\label{introduction}
+
+In this project we built a system that collects cryptocurrency trades and compares them with traditional markets. Our main question was how cryptocurrency prices, volatility and trading activity relate to traditional market conditions. The system collects live trades of Bitcoin and Ether from Coinbase. Additionally, it downloads daily prices of stock and gold funds and the US Federal Reserve interest rate from Alpha Vantage. Everything is saved in HDFS, Spark computes the analyses and saves the results in HBase so they can be read quickly without computing everything again. Our aim is to check:
+
+\begin{itemize}
+\tightlist
+\item
+  if cryptocurrencies go up and down together with the stock market and gold,
+\item
+  how much more volatile (so more risky) cryptocurrencies are than traditional investments,
+\item
+  how cryptocurrencies react when the Fed changes interest rates.
+\end{itemize}
+
+\section{Data}\label{data}
+
+\subsection{Sources}\label{sources}
+
+We use two sources, Coinbase (\url{https://docs.cdp.coinbase.com/exchange}) for BTC-USD and ETH-USD and Alpha Vantage (\url{https://www.alphavantage.co/documentation/}) for traditional markets. The main difference between them is how the data comes. Trades come all the time as small JSON messages through a WebSocket. Prices and the interest rate are downloaded with REST requests. For the batch data we take the period from 1 January 2017. Trades have no history and we only get them while our system is running, so trade-level analyses (hourly statistics) cover only the period in which the system is running. Table~\ref{tbl-datasets} summarizes all four datasets.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Refresh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Records collected
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Refresh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Records collected
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Datasets used in the project.}\label{tbl-datasets}\tabularnewline
+\endlastfoot
+Cryptocurrency trades & Coinbase WebSocket (\texttt{matches}) & stream & all the time & 2 739 427 (16 to 21 December 2026) \\
+\midrule\noalign{}
+Cryptocurrency daily prices & Coinbase REST (\texttt{candles}) & batch & history from 2017 once, then daily & 7282 (one candle per day for each pair from 1 January 2017) \\
+\midrule\noalign{}
+Stock and gold prices (QQQ, SPY, GLD) & Alpha Vantage (\texttt{TIME\_\allowbreak{}SERIES\_\allowbreak{}WEEKLY}, \texttt{TIME\_\allowbreak{}SERIES\_\allowbreak{}DAILY}) & batch & weekly history once, then daily & 3982 weekly, 100 daily per symbol \\
+\midrule\noalign{}
+Fed interest rate & Alpha Vantage (\texttt{FEDERAL\_\allowbreak{}FUNDS\_\allowbreak{}RATE}) & batch & daily & 26 468 (from 1954) \\
+\end{longtable}
+
+\subsection{Attributes}\label{attributes}
+
+Each dataset has a fixed set of attributes, described below together with example values taken from API responses.
+
+The most detailed dataset is the trade stream, in which every record describes a single trade executed on Coinbase (Table~\ref{tbl-trades}). It is the only dataset available at the level of single trades, so it is the basis for the hourly statistics and for measuring trading activity.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Attributes of crypto trades.}\label{tbl-trades}\tabularnewline
+\endlastfoot
+\texttt{trade\_\allowbreak{}id} & integer & trade identifier, unique within a pair & \texttt{1121905539} \\
+\midrule\noalign{}
+\texttt{product\_\allowbreak{}id} & string & trading pair & \texttt{BTC-\allowbreak{}USD} \\
+\midrule\noalign{}
+\texttt{price} & decimal & trade price in USD & \texttt{68879.\allowbreak{}56} \\
+\midrule\noalign{}
+\texttt{size} & decimal & traded amount in BTC / ETH & \texttt{0.\allowbreak{}00071857} \\
+\midrule\noalign{}
+\texttt{side} & string & side of the order waiting in the order book: \texttt{sell} means the trade was initiated by a buyer, \texttt{buy} means it was initiated by a seller & \texttt{sell} \\
+\midrule\noalign{}
+\texttt{sequence} & integer & message sequence number, used to detect gaps and duplicates & \texttt{139314503178} \\
+\midrule\noalign{}
+\texttt{time} & timestamp (UTC) & trade time, microsecond precision & \texttt{2026-\allowbreak{}11-\allowbreak{}13T17:\allowbreak{}59:\allowbreak{}48.\allowbreak{}591157Z} \\
+\end{longtable}
+
+Daily prices summarize all trades of one pair in a single day as a so called candle: the opening, highest, lowest and closing price, together with the traded volume (Table~\ref{tbl-crypto-daily}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Attributes of crypto daily prices.}\label{tbl-crypto-daily}\tabularnewline
+\endlastfoot
+\texttt{product\_\allowbreak{}id} & string & trading pair (added during ingestion) & \texttt{BTC-\allowbreak{}USD} \\
+\midrule\noalign{}
+\texttt{time} & integer (Unix time, UTC) & start of the day & \texttt{1483228800} (2017-01-01) \\
+\midrule\noalign{}
+\texttt{low} & decimal & lowest price of the day in USD & \texttt{964.\allowbreak{}37} \\
+\midrule\noalign{}
+\texttt{high} & decimal & highest price of the day in USD & \texttt{1000.\allowbreak{}00} \\
+\midrule\noalign{}
+\texttt{open} & decimal & first price of the day in USD & \texttt{973.\allowbreak{}37} \\
+\midrule\noalign{}
+\texttt{close} & decimal & last price of the day in USD & \texttt{992.\allowbreak{}95} \\
+\midrule\noalign{}
+\texttt{volume} & decimal & traded amount in BTC / ETH & \texttt{4421.\allowbreak{}50} \\
+\end{longtable}
+
+Stock and gold prices have the same structure, but they describe exchange-traded funds (Table~\ref{tbl-market}). They are the traditional market benchmarks against which the behavior of cryptocurrencies is compared.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Attributes of stock and gold prices.}\label{tbl-market}\tabularnewline
+\endlastfoot
+\texttt{symbol} & string & exchange-traded fund: \texttt{QQQ} (Nasdaq-100 index), \texttt{SPY} (S\&P 500 index), \texttt{GLD} (gold price) & \texttt{SPY} \\
+\midrule\noalign{}
+\texttt{date} & date (New York time) & trading day; for weekly data, the last trading day of the week & \texttt{2026-\allowbreak{}11-\allowbreak{}12} \\
+\midrule\noalign{}
+\texttt{open} & decimal & opening price in USD & \texttt{753.\allowbreak{}98} \\
+\midrule\noalign{}
+\texttt{high} & decimal & highest price in USD & \texttt{763.\allowbreak{}04} \\
+\midrule\noalign{}
+\texttt{low} & decimal & lowest price in USD & \texttt{753.\allowbreak{}67} \\
+\midrule\noalign{}
+\texttt{close} & decimal & closing price in USD & \texttt{757.\allowbreak{}12} \\
+\midrule\noalign{}
+\texttt{volume} & integer & number of shares traded & \texttt{37460594} \\
+\end{longtable}
+
+The simplest dataset is the effective federal funds rate, with one value per day (Table~\ref{tbl-fed}). The rate changes rarely, but every change affects all markets at once, which makes it a natural reference point for comparing how cryptocurrencies and traditional assets react to the same event.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attribute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Attributes of the Fed interest rate.}\label{tbl-fed}\tabularnewline
+\endlastfoot
+\texttt{date} & date & day & \texttt{2026-\allowbreak{}11-\allowbreak{}11} \\
+\midrule\noalign{}
+\texttt{value} & decimal & effective federal funds rate, \% per year & \texttt{3.\allowbreak{}88} \\
+\end{longtable}
+
+\subsection{Joining the datasets and API limits}\label{joining-the-datasets-and-api-limits}
+
+The datasets are joined by date. Coinbase reports time in UTC and Alpha Vantage in New York time, so both are unified to a common date during processing. Days without a stock market session, such as weekends and holidays, are filled with the last known value. Coinbase requires no API key, while Alpha Vantage requires a free API key and allows 25 requests per day. Free daily stock prices cover only the last 100 days, which is why the stock history in Table~\ref{tbl-datasets} is based on weekly prices.
+
+\section{Architecture}\label{architecture}
+
+We used the batch layer and the serving layer of the Lambda architecture shown in Figure~\ref{fig-architecture}. NiFi gets the data from the three sources and sends it to Kafka. Another NiFi flow reads it from Kafka and saves it in HDFS as Avro files. This is our master data set. Spark cleans this data and saves it as Parquet, which we can also query in Hive (batch layer). Then Spark computes the batch views and saves them in HBase (serving layer), and we read them in Jupyter. Everything runs on our laptop in Docker Compose.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Architecture of the system.}]{diagram1.png}
+\caption{Architecture of the system.}\label{fig-architecture}
+\end{figure}
+
+Spark computes the results in batches, we run the jobs by hand after new data comes in. Our questions are about long periods (correlations over months, volatility, reactions to Fed decisions), so we don't need results from the last second. Kafka is between NiFi and HDFS, because HDFS doesn't like many tiny files and trades come one by one. In Kafka they can wait until NiFi merges them into bigger files. Kafka also keeps the trades when the part that writes to HDFS stops so we don't lose anything. Wrong records go to a separate topic \texttt{dlq}, where we can look at them later. We don't change the raw data in HDFS, Spark saves the cleaned data separately. If we find a bug in the cleaning, we can just run Spark again on the raw data. Downloading everything again is not possible, because there is no history of live trades and Alpha Vantage allows only 25 requests per day. The results are in HBase (read by key). Jupyter doesn't have to run Spark to show a chart.
+
+Table~\ref{tbl-technologies} shows what each tool does in our system. Only NiFi connects to the APIs and only Spark changes the data after it is saved.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Technology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it does
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Technology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it does
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Technologies used in the project.}\label{tbl-technologies}\tabularnewline
+\endlastfoot
+Apache NiFi & gets data from the APIs, checks it, sends bad records to \texttt{dlq}, moves data from Kafka to HDFS \\
+\midrule\noalign{}
+Apache Kafka & buffer between NiFi and HDFS \\
+\midrule\noalign{}
+Apache Hadoop (HDFS) & raw data (Avro) and cleaned data (Parquet) \\
+\midrule\noalign{}
+Apache Hive & SQL tables on the Parquet files \\
+\midrule\noalign{}
+Apache Spark & cleaning the data, analyses, saving results to HBase \\
+\midrule\noalign{}
+Apache HBase & keeps the results, reading by key \\
+\midrule\noalign{}
+Jupyter & charts \\
+\midrule\noalign{}
+Docker Compose & runs all the containers \\
+\end{longtable}
+
+The whole system is seven containers in Docker Compose, shown in Figure~\ref{fig-docker}.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Containers of the system running in Docker Compose.}]{img/docker_ps.png}
+\caption{Containers of the system running in Docker Compose.}\label{fig-docker}
+\end{figure}
+
+\section{Implementation}\label{implementation}
+
+\subsection{Data ingestion with NiFi}\label{data-ingestion-with-nifi}
+
+All flows are in one process group \texttt{crypto\_\allowbreak{}pipeline}, which has four groups inside. We exported it to \texttt{nifi/\allowbreak{}crypto\_\allowbreak{}pipeline.\allowbreak{}json}.
+
+One of the groups is \texttt{coinbase\_\allowbreak{}trades} with 8 processors which connects to Coinbase with a WebSocket. After connecting it sends a message that subscribes to the \texttt{matches} channel for BTC-USD and ETH-USD. \texttt{EvaluateJsonPath} takes the fields we need from every message. \texttt{Route trades} keeps only messages of type \texttt{match}, other messages (for example the confirmation of the subscription) are dropped. \texttt{Build trade record} makes a flat JSON with the fields from Table~\ref{tbl-trades}. Trades go to the \texttt{crypto\_\allowbreak{}trades} topic with the pair as the key, and messages that are not valid JSON go to \texttt{dlq}. When NiFi is restarted, the flow connects again by itself.
+
+Second gorup is \texttt{coinbase\_\allowbreak{}prices} which downloads daily candles. It has 11 processors. \texttt{Backfill trigger} makes a list of requests for the history from 2017. Coinbase gives at most 300 candles in one answer, so we split the history into parts of about 280 days. \texttt{Daily trigger} runs every night at 00:15 UTC and asks for the day before. We send at most one request per second. \texttt{Check response} checks if the answer has candles. Wrong answers (for example \texttt{\{"message":\allowbreak{}"NotFound"\}}) go to \texttt{dlq}, empty answers (a day without trades) are dropped. Good answers are changed with JOLT into one JSON per candle, with \texttt{product\_\allowbreak{}id} added, and go to \texttt{crypto\_\allowbreak{}prices}.
+
+Next one is \texttt{alpha\_\allowbreak{}vantage} downloading the market data using 15 processors. \texttt{Daily trigger} runs every day at 22:30 UTC, after the US market is closed, and asks for daily prices of QQQ, SPY and GLD and for the Fed rate. \texttt{Backfill trigger} for the weekly history is disabled, we ran it once by hand. Because of the limit of 25 requests per day, \texttt{Space out calls} sends one request every 15 seconds and \texttt{Daily cap} lets through at most 20 requests in 24 hours. When Alpha Vantage has no data for us (for instance the limit is used up), it still answers with status 200, just with a text message instead of prices. So \texttt{Check response} looks for \texttt{"Note"}, \texttt{"Information"} or \texttt{"Error Message"} in the answer and sends these answers to \texttt{dlq}. Good answers are split into one record per day and go to \texttt{market\_\allowbreak{}data}. The key is the name of the dataset: \texttt{market\_\allowbreak{}weekly}, \texttt{market\_\allowbreak{}daily} or \texttt{fed\_\allowbreak{}rate}.
+
+Last group of 18 processors is \texttt{kafka\_\allowbreak{}to\_\allowbreak{}hdfs} that reads the topics, each with its own consumer group (\texttt{nifi-\allowbreak{}hdfs}, \texttt{nifi-\allowbreak{}hdfs-\allowbreak{}market}, \texttt{nifi-\allowbreak{}hdfs-\allowbreak{}prices}). Records are merged into bigger files, for trades every 15 minutes or 10 000 records, for the rest every 2 minutes. Then they are converted from JSON to Avro with a fixed schema and saved in HDFS, in a directory for every day. Records that can't be converted go to \texttt{dlq}.
+
+\subsection{Kafka}\label{kafka}
+
+The topics are created at start by \texttt{kafka/\allowbreak{}create\_\allowbreak{}topics.\allowbreak{}sh}. Detailed information about them is shown in Table~\ref{tbl-topics}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Partitions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Retention
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Partitions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Retention
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Kafka topics.}\label{tbl-topics}\tabularnewline
+\endlastfoot
+\texttt{crypto\_\allowbreak{}trades} & 2 & 7 days & trades, key = pair, so every pair has its own partition \\
+\midrule\noalign{}
+\texttt{crypto\_\allowbreak{}prices} & 1 & 7 days & daily candles \\
+\midrule\noalign{}
+\texttt{market\_\allowbreak{}data} & 1 & 7 days & stock prices and Fed rate, key = dataset \\
+\midrule\noalign{}
+\texttt{dlq} & 1 & 30 days & bad records from all flows \\
+\end{longtable}
+
+We put Kafka between collecting and saving the data. If HDFS or the flow that writes to it stops, the trades wait in Kafka and NiFi saves them later so nothing is lost. We checked this in the tests.
+
+\subsection{Storage in HDFS and Hive}\label{storage-in-hdfs-and-hive}
+
+We keep raw and cleaned data in HDFS (Table~\ref{tbl-storage}). The raw data is our master data set. It keeps everything we got, without changes, as Avro files in a directory for every source and day. Avro saves data row by row, which fits records that come one by one. We can't download live trades again, so thanks to it we can rebuild the cleaned data from the start if something goes wrong. The cleaned data is saved as Parquet. Trades are also partitioned by day and pair, so a query about one day or one pair reads only those files. In Hive we made external tables on these files, in the database \texttt{crypto}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Path
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Format
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Path
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Format
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Data in HDFS.}\label{tbl-storage}\tabularnewline
+\endlastfoot
+raw & \texttt{/\allowbreak{}data/\allowbreak{}raw/\allowbreak{}coinbase\_\allowbreak{}trades/\allowbreak{}<day>/\allowbreak{}} & Avro & trades \\
+\midrule\noalign{}
+raw & \texttt{/\allowbreak{}data/\allowbreak{}raw/\allowbreak{}coinbase\_\allowbreak{}prices/\allowbreak{}<day>/\allowbreak{}} & Avro & daily candles \\
+\midrule\noalign{}
+raw & \texttt{/\allowbreak{}data/\allowbreak{}raw/\allowbreak{}alphavantage\_\allowbreak{}<dataset>/\allowbreak{}<day>/\allowbreak{}} & Avro & \texttt{market\_\allowbreak{}weekly}, \texttt{market\_\allowbreak{}daily}, \texttt{fed\_\allowbreak{}rate} \\
+\midrule\noalign{}
+cleaned & \texttt{/\allowbreak{}data/\allowbreak{}processed/\allowbreak{}trades/\allowbreak{}day=…/\allowbreak{}product\_\allowbreak{}id=…/\allowbreak{}} & Parquet & table \texttt{crypto.\allowbreak{}trades} \\
+\midrule\noalign{}
+cleaned & \texttt{/\allowbreak{}data/\allowbreak{}processed/\allowbreak{}<dataset>/\allowbreak{}} & Parquet & tables \texttt{crypto.\allowbreak{}crypto\_\allowbreak{}daily}, \texttt{crypto.\allowbreak{}market\_\allowbreak{}weekly}, \texttt{crypto.\allowbreak{}market\_\allowbreak{}daily}, \texttt{crypto.\allowbreak{}fed\_\allowbreak{}rate} \\
+\end{longtable}
+
+\subsection{Processing in Spark}\label{processing-in-spark}
+
+Our script \texttt{spark/\allowbreak{}trades\_\allowbreak{}to\_\allowbreak{}parquet.\allowbreak{}py} reads all raw trades. It changes \texttt{price} and \texttt{size} to numbers and \texttt{time} to a timestamp, and adds the \texttt{day} column (in UTC). Then it removes records with empty fields, with price or size not above zero, with a wrong \texttt{side}, and duplicates of \texttt{(product\_\allowbreak{}id,\allowbreak{} trade\_\allowbreak{}id)}. The rest is saved as Parquet. \texttt{spark/\allowbreak{}batch\_\allowbreak{}to\_\allowbreak{}parquet.\allowbreak{}py} does the same with the candles and the Alpha Vantage data. It also keeps only data from 1 January 2017 and removes days that were downloaded twice. Finally we have \texttt{spark/\allowbreak{}build\_\allowbreak{}views.\allowbreak{}py} which computes the batch views and saves them in HBase through its REST API:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{daily\_\allowbreak{}view}, one row for every day from 2017: candles, daily returns and 30-day volatility of BTC and ETH, closing prices, returns and volatility of QQQ, SPY and GLD (for weekends and holidays the last known price), the Fed rate, and a summary of our trades from that day (number of trades, volume, VWAP, volume bought and sold),
+\item
+  \texttt{correlations}: rolling correlation of BTC and ETH returns with each fund, in weekly windows of 12, 26 and 52 weeks and daily windows of 14 and 30 days, plus the volatility of both and how many times bigger the crypto one is,
+\item
+  \texttt{hourly\_\allowbreak{}stats}: for every pair and hour the number of trades, volume, VWAP, open, high, low and close price, standard deviation of the price and the part of the volume started by buyers.
+\end{itemize}
+
+\subsection{HBase}\label{hbase}
+
+Table~\ref{tbl-hbase} shows the three HBase tables, one for every batch view. In \texttt{daily\_\allowbreak{}view} the row key is the date, so all data from one day is in one row. In \texttt{correlations} and \texttt{hourly\_\allowbreak{}stats} the row key starts with the pair and ends with the date, so the rows of one pair are next to each other and sorted by time.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Table & Row key & Column families \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Table & Row key & Column families \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{HBase tables.}\label{tbl-hbase}\tabularnewline
+\endlastfoot
+\texttt{daily\_\allowbreak{}view} & \texttt{yyyyMMdd} & \texttt{crypto}, \texttt{market}, \texttt{macro}, \texttt{trades} \\
+\midrule\noalign{}
+\texttt{correlations} & \texttt{pair\#\allowbreak{}asset\#\allowbreak{}window\#\allowbreak{}yyyyMMdd} & \texttt{stats} \\
+\midrule\noalign{}
+\texttt{hourly\_\allowbreak{}stats} & \texttt{pair\#\allowbreak{}yyyyMMddHH} & \texttt{stats} \\
+\end{longtable}
+
+\subsection{Visualization in Jupyter}\label{visualization-in-jupyter}
+
+TODO
+
+\section{Results}\label{results}
+
+TODO
+
+\section{Testing}\label{testing}
+
+We wrote functional tests for every part of the system, 26 tests in total. The full descriptions are in the \texttt{tests} folder, one file for each component. Below we go through them in the same order as the data flows through the system: Kafka, NiFi, HDFS, Spark, Hive and HBase. For every test we show the command we ran and a screenshot from our run. \#\#\# Kafka
+
+First we checked if Kafka created all four topics with the settings we planned. We used \texttt{kafka-\allowbreak{}topics.\allowbreak{}sh} to describe them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}topics.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}describe} \AttributeTok{{-}{-}exclude{-}internal}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Kafka topics with their partitions, replication factor and retention.}]{../tests/img/kafka_topics.png}
+\caption{Kafka topics with their partitions, replication factor and retention.}
+\end{figure}
+
+All four topics are there. \texttt{crypto\_\allowbreak{}trades} has 2 partitions and the others have 1. Replication factor is 1, because we have only one broker. Messages are kept for 7 days and in \texttt{dlq} for 30 days, so we have more time to look at bad messages.
+
+Next we looked at the messages that NiFi sends to \texttt{crypto\_\allowbreak{}trades}. We read five of them with the console consumer, with \texttt{print.\allowbreak{}key=true} so we can also see the key:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}console{-}consumer.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ crypto\_trades }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}max{-}messages}\NormalTok{ 5 }\AttributeTok{{-}{-}property}\NormalTok{ print.key=true}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Five trades from crypto\_trades with their keys.}]{../tests/img/kafka_message_format.png}
+\caption{Five trades from crypto\_trades with their keys.}
+\end{figure}
+
+Every message has exactly the fields from Table~\ref{tbl-trades} and the key is the same as \texttt{product\_\allowbreak{}id}. Five messages is not much, so we also read 10 000 and counted how often each field and each pair of key and \texttt{product\_\allowbreak{}id} appears:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Fields and keys counted in 10 000 messages.}]{../tests/img/kafka_message_format_10000.png}
+\caption{Fields and keys counted in 10 000 messages.}
+\end{figure}
+
+Every field shows up 10 000 times, there are no other fields and the key always matches \texttt{product\_\allowbreak{}id}.
+
+Because the pair is the key, all trades of one pair should go to the same partition. We read the newest messages from each partition separately:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}console{-}consumer.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ crypto\_trades }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}partition}\NormalTok{ 0 }\AttributeTok{{-}{-}offset}\NormalTok{ latest }\AttributeTok{{-}{-}max{-}messages}\NormalTok{ 3 }\AttributeTok{{-}{-}property}\NormalTok{ print.key=true}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Newest messages in partition 0 and partition 1.}]{../tests/img/kafka_partitions.png}
+\caption{Newest messages in partition 0 and partition 1.}
+\end{figure}
+
+Partition 0 has only ETH-USD and partition 1 only BTC-USD. We repeated it on 20 000 messages, counting how many messages of each pair are in each partition:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Pairs and partitions counted in 20 000 messages.}]{../tests/img/kafka_partitions_20000.png}
+\caption{Pairs and partitions counted in 20 000 messages.}
+\end{figure}
+
+There are only two combinations, 8342 ETH-USD messages in partition 0 and 11 658 BTC-USD in partition 1, so nothing went to the wrong partition.
+
+\subsection{NiFi: Coinbase trades}\label{nifi-coinbase-trades}
+
+We opened the \texttt{coinbase\_\allowbreak{}trades} group in the NiFi UI to check that all processors run and data goes through them. The counters show the last 5 minutes.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The coinbase\_trades flow in NiFi.}]{../tests/img/nifi_coinbase_trades.png}
+\caption{The coinbase\_trades flow in NiFi.}
+\end{figure}
+
+All 8 processors are running without warnings. In 5 minutes 2054 messages came from Coinbase and 2053 trades went to Kafka. The one missing message was not a trade, so \texttt{Route trades} dropped it. \texttt{Publish dlq} got nothing.
+
+Then we made sure that no trades end up in \texttt{dlq}. We checked how many messages are in \texttt{dlq} and counted the records with \texttt{trade\_\allowbreak{}id} (trades) and with \texttt{date} (market data) in them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}get{-}offsets.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ dlq}
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}console{-}consumer.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ dlq }\AttributeTok{{-}{-}from{-}beginning} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}max{-}messages}\NormalTok{ 3 }\KeywordTok{|} \FunctionTok{grep} \AttributeTok{{-}o} \StringTok{\textquotesingle{}"trade\_id"\textbackslash{}|"date"\textquotesingle{}} \KeywordTok{|} \FunctionTok{sort} \KeywordTok{|} \FunctionTok{uniq} \AttributeTok{{-}c}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Content of dlq.}]{../tests/img/nifi_dlq.png}
+\caption{Content of dlq.}
+\end{figure}
+
+There were 3 messages in \texttt{dlq} and no trades in them. They had weekly records from Alpha Vantage that got there because of a bug in \texttt{kafka\_\allowbreak{}to\_\allowbreak{}hdfs} (the market data consumer did not set the message key). We fixed the bug and these records are now in HDFS.
+
+The last NiFi test for trades was a restart. We checked the offsets of \texttt{crypto\_\allowbreak{}trades}, restarted NiFi and checked the offsets again after about 2 minutes, twice, 30 seconds apart:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}get{-}offsets.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ crypto\_trades}
+\ExtensionTok{docker}\NormalTok{ compose restart nifi}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Offsets of crypto\_trades before and after the NiFi restart.}]{../tests/img/nifi_restart.png}
+\caption{Offsets of crypto\_trades before and after the NiFi restart.}
+\end{figure}
+
+Before the restart the offsets were 298 902 and 1 823 108, after it 299 434 and 1 825 455, and 30 seconds later 299 492 and 1 825 560. NiFi started the flow by itself and trades kept coming.
+
+\subsection{HDFS}\label{hdfs}
+
+We checked that the namenode is running and the datanode is connected to it, with \texttt{hdfs dfsadmin -\allowbreak{}report} and in the web UI at \url{http://localhost:9870}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfsadmin }\AttributeTok{{-}report} \KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}20}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={HDFS report.}]{../tests/img/hdfs_report.png}
+\caption{HDFS report.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={HDFS web UI.}]{../tests/img/hdfs_web_ui.png}
+\caption{HDFS web UI.}
+\end{figure}
+
+There is free space, no missing or corrupt blocks and one live datanode.
+
+At the first start our script \texttt{hdfs/\allowbreak{}create\_\allowbreak{}dirs.\allowbreak{}sh} creates the directories for the data. We listed them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}ls}\NormalTok{ /data/raw /data/processed /user/hive}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Directories in HDFS and their owners.}]{../tests/img/hdfs_directories.png}
+\caption{Directories in HDFS and their owners.}
+\end{figure}
+
+All five raw directories are there and belong to \texttt{nifi}, because NiFi writes to HDFS as this user. The directories in \texttt{/\allowbreak{}data/\allowbreak{}processed} belong to \texttt{spark} and \texttt{/\allowbreak{}user/\allowbreak{}hive} to \texttt{hive}.
+
+\subsection{NiFi: trades from Kafka to HDFS}\label{nifi-trades-from-kafka-to-hdfs}
+
+The \texttt{kafka\_\allowbreak{}to\_\allowbreak{}hdfs} flow should save the trades as Avro files, about one every 15 minutes, in a directory for each day. We listed the day directories and the files of one day:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}ls}\NormalTok{ /data/raw/coinbase\_trades}
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}ls}\NormalTok{ /data/raw/coinbase\_trades/2026{-}12{-}19}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Day directories of the trades.}]{../tests/img/hdfs_trades_days.png}
+\caption{Day directories of the trades.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Trade files from 19 December.}]{../tests/img/hdfs_trades_files.png}
+\caption{Trade files from 19 December.}
+\end{figure}
+
+There is a directory for every day and the files come every 15 minutes.
+
+To check that the files are really Avro with our schema, we printed the beginning of one file.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}head} \DataTypeTok{\textbackslash{}}
+\NormalTok{  /data/raw/coinbase\_trades/2026{-}12{-}16/trades\_20261216\_161829.avro }\KeywordTok{|} \FunctionTok{strings} \KeywordTok{|} \FunctionTok{head} \AttributeTok{{-}3}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Beginning of an Avro file with the schema.}]{../tests/img/avro_schema.png}
+\caption{Beginning of an Avro file with the schema.}
+\end{figure}
+
+The file starts with the Avro header and our \texttt{Trade} record.
+
+The most important test of this part was about Kafka as a buffer. If writing to HDFS stops, the trades should wait in Kafka and nothing should be lost. We stopped the \texttt{kafka\_\allowbreak{}to\_\allowbreak{}hdfs} group in NiFi for 2 minutes and watched the consumer lag, so the number of messages NiFi hasn't read yet:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}consumer{-}groups.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}describe} \AttributeTok{{-}{-}group}\NormalTok{ nifi{-}hdfs}
+\end{Highlighting}
+\end{Shaded}
+
+Before stopping the group the lag was 0:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Lag before stopping kafka\_to\_hdfs.}]{../tests/img/buffer_before.png}
+\caption{Lag before stopping kafka\_to\_hdfs.}
+\end{figure}
+
+After 2 minutes with the group stopped, 1165 trades were waiting in Kafka (990 + 175):
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Lag while kafka\_to\_hdfs was stopped.}]{../tests/img/buffer_stopped.png}
+\caption{Lag while kafka\_to\_hdfs was stopped.}
+\end{figure}
+
+30 seconds after starting the group again NiFi had read all of them. The lag of 11 and 5 is just the newest trades:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Lag after starting kafka\_to\_hdfs again.}]{../tests/img/buffer_after.png}
+\caption{Lag after starting kafka\_to\_hdfs again.}
+\end{figure}
+
+\subsection{NiFi: Alpha Vantage}\label{nifi-alpha-vantage}
+
+In the \texttt{alpha\_\allowbreak{}vantage} group all processors are running without warnings. Only \texttt{Backfill trigger} is disabled, because we downloaded the weekly history once, by hand.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The alpha\_vantage flow in NiFi.}]{../tests/img/nifi_alpha_vantage.png}
+\caption{The alpha\_vantage flow in NiFi.}
+\end{figure}
+
+To check the records in \texttt{market\_\allowbreak{}data} we wrote a small script, \texttt{tests/\allowbreak{}validate\_\allowbreak{}market\_\allowbreak{}data.\allowbreak{}py}. It checks the fields, the date format, that prices are numbers, that \texttt{low} and \texttt{high} make sense and that there are no duplicates. We read the records with the console consumer and passed them to the script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}console{-}consumer.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ market\_data }\AttributeTok{{-}{-}partition}\NormalTok{ 0 }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}offset}\NormalTok{ 3982 }\AttributeTok{{-}{-}max{-}messages}\NormalTok{ 30750 }\AttributeTok{{-}{-}property}\NormalTok{ print.key=true }\DataTypeTok{\textbackslash{}}
+  \KeywordTok{|} \ExtensionTok{python3}\NormalTok{ tests/validate\_market\_data.py}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Result of the validator.}]{../tests/img/av_validator.png}
+\caption{Result of the validator.}
+\end{figure}
+
+All 30 750 records are correct. Next we listed the files in HDFS:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}ls} \AttributeTok{{-}R}\NormalTok{ /data/raw/alphavantage\_market\_weekly }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /data/raw/alphavantage\_market\_daily /data/raw/alphavantage\_fed\_rate}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Alpha Vantage files in HDFS.}]{../tests/img/hdfs_alphavantage.png}
+\caption{Alpha Vantage files in HDFS.}
+\end{figure}
+
+All three datasets are there, in day directories. To make sure no records were lost on the way, we counted the records in these files with a short Spark script and compared them with the numbers from Kafka:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec spark /opt/spark/bin/spark{-}submit }\AttributeTok{{-}{-}master} \StringTok{"local[2]"} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}packages}\NormalTok{ org.apache.spark:spark{-}avro\_2.12:3.5.6 }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /opt/spark{-}apps/count\_market\_data.py }\DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ records}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Number of Alpha Vantage records in HDFS.}]{../tests/img/av_counts.png}
+\caption{Number of Alpha Vantage records in HDFS.}
+\end{figure}
+
+The numbers are the same as in Kafka (3982 weekly, 300 daily and 26 468 Fed rate records), also for each symbol.
+
+At the end we tested what happens when Alpha Vantage returns an error. It answers with status 200 even then, just with a message instead of prices. In \texttt{Daily trigger} we changed the request to a symbol that does not exist, \texttt{function=TIME\_\allowbreak{}SERIES\_\allowbreak{}DAILY\&symbol=XXXXX}, ran it once and put the old text back.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Publish dlq got one message.}]{../tests/img/nifi_av_dlq.png}
+\caption{Publish dlq got one message.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The offset of dlq went from 4 to 5.}]{../tests/img/av_dlq_offset.png}
+\caption{The offset of dlq went from 4 to 5.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The error message in dlq.}]{../tests/img/av_dlq_message.png}
+\caption{The error message in dlq.}
+\end{figure}
+
+\texttt{Publish dlq} got one message, the offset of \texttt{dlq} went from 4 to 5 and the new message is the error \texttt{"Error Message":\allowbreak{} "Invalid API call.\allowbreak{}.\allowbreak{}.\allowbreak{}"} with the key \texttt{alpha\_\allowbreak{}vantage}. \texttt{Check response} recognized that there was no data and nothing went to \texttt{market\_\allowbreak{}data}.
+
+\subsection{NiFi: Coinbase daily prices}\label{nifi-coinbase-daily-prices}
+
+After the first start of \texttt{coinbase\_\allowbreak{}prices} the backfill downloaded the whole history. We checked how many candles are in Kafka, looked at two of them and at the files in HDFS:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}get{-}offsets.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ crypto\_prices}
+\ExtensionTok{docker}\NormalTok{ compose exec kafka /opt/kafka/bin/kafka{-}console{-}consumer.sh }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}bootstrap{-}server}\NormalTok{ localhost:9092 }\AttributeTok{{-}{-}topic}\NormalTok{ crypto\_prices }\AttributeTok{{-}{-}from{-}beginning} \AttributeTok{{-}{-}max{-}messages}\NormalTok{ 2}
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}ls} \AttributeTok{{-}R}\NormalTok{ /data/raw/coinbase\_prices}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Candles in Kafka and HDFS.}]{../tests/img/prices_kafka_hdfs.png}
+\caption{Candles in Kafka and HDFS.}
+\end{figure}
+
+There are exactly 7282 candles, one for each day and pair from 1 January 2017, with all fields, and they were saved in HDFS.
+
+Like for Alpha Vantage, we also sent a wrong request. In \texttt{Daily trigger} we changed the pair to \texttt{XXX-\allowbreak{}USD}, which does not exist on Coinbase, and ran it once:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Publish dlq got one message.}]{../tests/img/nifi_prices_dlq.png}
+\caption{Publish dlq got one message.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The wrong request in dlq.}]{../tests/img/prices_dlq_message.png}
+\caption{The wrong request in dlq.}
+\end{figure}
+
+Coinbase answered \texttt{\{"message":\allowbreak{}"NotFound"\}}, so NiFi sent our request to \texttt{dlq} (offset from 3 to 4) and nothing went to \texttt{crypto\_\allowbreak{}prices}.
+
+\subsection{Spark}\label{spark}
+
+We ran \texttt{trades\_\allowbreak{}to\_\allowbreak{}parquet.\allowbreak{}py}, which cleans the trades and saves them as Parquet:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec spark /opt/spark/bin/spark{-}submit }\AttributeTok{{-}{-}master} \StringTok{"local[2]"} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}packages}\NormalTok{ org.apache.spark:spark{-}avro\_2.12:3.5.6 }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /opt/spark{-}apps/trades\_to\_parquet.py }\DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ records}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Result of cleaning the trades.}]{../tests/img/spark_trades.png}
+\caption{Result of cleaning the trades.}
+\end{figure}
+
+From 2 739 427 trades Spark kept 2 730 681. We checked that all 8746 removed records are duplicates: there are exactly 2 730 681 different pairs of \texttt{product\_\allowbreak{}id} and \texttt{trade\_\allowbreak{}id} in the raw data, and no empty or wrong values.
+
+Then we ran \texttt{batch\_\allowbreak{}to\_\allowbreak{}parquet.\allowbreak{}py} for the candles and the Alpha Vantage data:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec spark /opt/spark/bin/spark{-}submit }\AttributeTok{{-}{-}master} \StringTok{"local[2]"} \DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}packages}\NormalTok{ org.apache.spark:spark{-}avro\_2.12:3.5.6 }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /opt/spark{-}apps/batch\_to\_parquet.py }\DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ raw}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Result of cleaning the batch data.}]{../tests/img/spark_batch.png}
+\caption{Result of cleaning the batch data.}
+\end{figure}
+
+All 7282 candles stayed. From the market data Spark removed the years before 2017 and the days that were downloaded twice. In \texttt{market\_\allowbreak{}weekly} 1560 records are left, which is 3 symbols × 520 weeks.
+
+At the end we checked that the cleaned data is in HDFS:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec namenode hdfs dfs }\AttributeTok{{-}du} \AttributeTok{{-}h}\NormalTok{ /data/processed}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Size of the cleaned data in HDFS.}]{../tests/img/hdfs_processed.png}
+\caption{Size of the cleaned data in HDFS.}
+\end{figure}
+
+All five datasets are there.
+
+\subsection{Hive}\label{hive}
+
+The Hive tables are external tables on the Parquet files, so Hive should see exactly as many rows as Spark saved. We counted the rows of all five tables in one query:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec hive beeline }\AttributeTok{{-}u}\NormalTok{ jdbc:hive2://localhost:10000 }\AttributeTok{{-}{-}silent}\OperatorTok{=}\NormalTok{true }\AttributeTok{{-}e} \StringTok{"}
+\StringTok{  SELECT \textquotesingle{}trades\textquotesingle{}, COUNT(*) FROM crypto.trades UNION ALL}
+\StringTok{  SELECT \textquotesingle{}crypto\_daily\textquotesingle{}, COUNT(*) FROM crypto.crypto\_daily UNION ALL}
+\StringTok{  SELECT \textquotesingle{}market\_weekly\textquotesingle{}, COUNT(*) FROM crypto.market\_weekly UNION ALL}
+\StringTok{  SELECT \textquotesingle{}market\_daily\textquotesingle{}, COUNT(*) FROM crypto.market\_daily UNION ALL}
+\StringTok{  SELECT \textquotesingle{}fed\_rate\textquotesingle{}, COUNT(*) FROM crypto.fed\_rate;"} \DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Number of rows in the Hive tables.}]{../tests/img/hive_counts.png}
+\caption{Number of rows in the Hive tables.}
+\end{figure}
+
+All numbers are the same as in Spark. We also checked the partitions of the \texttt{trades} table:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec hive beeline }\AttributeTok{{-}u}\NormalTok{ jdbc:hive2://localhost:10000 }\AttributeTok{{-}{-}silent}\OperatorTok{=}\NormalTok{true }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}e} \StringTok{"SHOW PARTITIONS crypto.trades;"} \DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep} \StringTok{\textquotesingle{}|\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Partitions of the trades table.}]{../tests/img/hive_partitions.png}
+\caption{Partitions of the trades table.}
+\end{figure}
+
+There are 12 partitions, 6 days × 2 pairs, the same as the directories made by Spark.
+
+\subsection{HBase}\label{hbase-1}
+
+We ran \texttt{build\_\allowbreak{}views.\allowbreak{}py}, which computes the batch views and saves them in HBase, and then counted the rows and read one day in the HBase shell:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec spark /opt/spark/bin/spark{-}submit }\AttributeTok{{-}{-}master} \StringTok{"local[2]"} \DataTypeTok{\textbackslash{}}
+\NormalTok{  /opt/spark{-}apps/build\_views.py }\DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ hbase}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+count 'daily_view'
+get 'daily_view', '20261218'
+\end{verbatim}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Rows saved by Spark in HBase.}]{../tests/img/spark_hbase.png}
+\caption{Rows saved by Spark in HBase.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Number of rows in daily\_view.}]{../tests/img/hbase_count.png}
+\caption{Number of rows in daily\_view.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The row of 18 December in daily\_view.}]{../tests/img/hbase_get.png}
+\caption{The row of 18 December in daily\_view.}
+\end{figure}
+
+Spark saved 3642 days in \texttt{daily\_\allowbreak{}view}, 9756 rows in \texttt{correlations} and 108 hours in \texttt{hourly\_\allowbreak{}stats}, and HBase also counts 3642 rows. The row of 18 December has data in all four column families, for example BTC closed at 45 696.65 USD, SPY at 727.39, the Fed rate was 4.14 and there were 731 726 BTC trades. With \texttt{describe} we checked that the table has the column families we planned:
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Description of the daily\_view table.}]{../tests/img/hbase_describe.png}
+\caption{Description of the daily\_view table.}
+\end{figure}
+
+The last test checks if the results in HBase are correct. They are computed by Spark, so we counted the trades again in a different way, with SQL in Hive, for every day and pair and for every hour of 21 December:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec hive beeline }\AttributeTok{{-}u}\NormalTok{ jdbc:hive2://localhost:10000 }\AttributeTok{{-}{-}silent}\OperatorTok{=}\NormalTok{true }\AttributeTok{{-}e} \StringTok{"}
+\StringTok{  SELECT day, product\_id, COUNT(*) FROM crypto.trades}
+\StringTok{  GROUP BY day, product\_id ORDER BY day, product\_id;"} \DecValTok{2}\OperatorTok{\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{grep} \StringTok{\textquotesingle{}|\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+and read the same numbers in HBase:
+
+\begin{verbatim}
+scan 'daily_view', {COLUMNS => ['trades:btc_trade_count', 'trades:eth_trade_count'], STARTROW => '20261216'}
+scan 'hourly_stats', {COLUMNS => 'stats:trade_count', ROWPREFIXFILTER => 'BTC-USD#20261221'}
+\end{verbatim}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Trades per day in Hive.}]{../tests/img/hive_trades_per_day.png}
+\caption{Trades per day in Hive.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Trades per day in HBase.}]{../tests/img/hbase_trades_per_day.png}
+\caption{Trades per day in HBase.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Trades per hour in Hive.}]{../tests/img/hive_trades_per_hour.png}
+\caption{Trades per hour in Hive.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Trades per hour in HBase.}]{../tests/img/hbase_trades_per_hour.png}
+\caption{Trades per hour in HBase.}
+\end{figure}
+
+All 12 days and pairs and all 13 hours have the same numbers in Hive and HBase.
+
+All 26 tests passed.
+
+\section{Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  The system runs on a laptop. When the laptop goes to sleep, Docker stops too, so there are gaps in the trades. For example on 20 December almost nothing was collected. The batch data is fine, because it is downloaded every day anyway.
+\item
+  Alpha Vantage gives only 25 requests per day and daily prices only for the last 100 days, so the older stock history is weekly.
+\end{itemize}
+
+\section{Work division}\label{work-division}
+
+Table~\ref{tbl-work} shows which parts of the project each of us did.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Part & Zuzanna Zalewska & Hanna Szczerbińska \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Part & Zuzanna Zalewska & Hanna Szczerbińska \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\caption{Work division.}\label{tbl-work}\tabularnewline
+\endlastfoot
+Docker Compose & ✓ & \\
+\midrule\noalign{}
+Kafka & ✓ & \\
+\midrule\noalign{}
+HDFS & ✓ & \\
+\midrule\noalign{}
+NiFi: Coinbase trades & ✓ & \\
+\midrule\noalign{}
+NiFi: Coinbase daily prices & & ✓ \\
+\midrule\noalign{}
+NiFi: Alpha Vantage & & ✓ \\
+\midrule\noalign{}
+NiFi: Kafka to HDFS & ✓ (trades) & ✓ (daily prices, market data) \\
+\midrule\noalign{}
+Spark: cleaning the trades & ✓ & \\
+\midrule\noalign{}
+Spark: cleaning the batch data & & ✓ \\
+\midrule\noalign{}
+Hive & & ✓ \\
+\midrule\noalign{}
+Spark: batch views & & ✓ \\
+\midrule\noalign{}
+HBase & & ✓ \\
+\midrule\noalign{}
+Tests & ✓ & \\
+\midrule\noalign{}
+Report & ✓ & ✓ \\
+\end{longtable}
+
+\section{Summary}\label{summary}
+
+TODO
+
+\section{Running the system}\label{running-the-system}
+
+We used Apache NiFi 1.28.1, Apache Kafka 3.9.2 (KRaft mode, without ZooKeeper), Apache Hadoop 3.4.1, Apache Hive 4.1.0, Apache Spark 3.5.6 and Apache HBase 2.6.4. All versions are set in \texttt{docker-\allowbreak{}compose.\allowbreak{}yml}.
+
+Copy \texttt{.\allowbreak{}env.\allowbreak{}example} to \texttt{.\allowbreak{}env}, put the Alpha Vantage API key there and start the containers with \texttt{docker compose up -\allowbreak{}d}. Kafka topics, HDFS directories and HBase tables are created on the first start. Then import \texttt{nifi/\allowbreak{}crypto\_\allowbreak{}pipeline.\allowbreak{}json} in NiFi at \url{http://localhost:8080/nifi}, type the password \texttt{changeit} in the \texttt{Java truststore} service and start the flows. The Spark jobs are run with \texttt{spark-\allowbreak{}submit} in the \texttt{spark} container, the commands are in \texttt{spark/\allowbreak{}README.\allowbreak{}md}.
+
+\end{document}

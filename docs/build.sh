@@ -1,7 +1,8 @@
 #!/bin/bash
-# Builds the project documentation from the repository README:
-#   README.md (+ optional docs/md/*.md) -> project_report.tex -> project_report.pdf
-# Mermaid blocks in README are rendered to PNG (pdflatex cannot draw them).
+# Builds a PDF from a markdown file:
+#   ./build.sh                                   report.md -> report.tex -> report.pdf
+#   ./build.sh ../README.md project_report       README.md -> project_report.pdf (project outline)
+# Mermaid blocks are rendered to PNG (pdflatex cannot draw them).
 # Requirements: pandoc, pdflatex (BasicTeX / TinyTeX), mermaid-cli (mmdc) or npx
 set -euo pipefail
 
@@ -9,9 +10,9 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$SCRIPT_DIR"
 export PATH="/Library/TeX/texbin:$PATH"
 
-NAME="project_report"
+README="${1:-report.md}"
+NAME="${2:-report}"
 BUILD_DIR="build"
-README="../README.md"
 TITLE="$(sed -n 's/^# *//p' "$README" | head -1 | sed 's/ *$//')"
 
 rm -rf "$BUILD_DIR"
@@ -23,6 +24,7 @@ mkdir -p "$BUILD_DIR"
 awk -v dir="$BUILD_DIR" '
     function image(cap, id) { print "![" cap "](diagram" n ".png){" (id ? "#" id " " : "") "width=100%}" }
     !h1 && /^# / { h1 = 1; next }
+    /^Hanna Szczerbińska, Zuzanna Zalewska$/ { next }
     pending {
         pending = 0
         if (match($0, /^<!-- *Figure: *.* \{#[A-Za-z0-9_:-]+\} *-->$/)) {
@@ -69,7 +71,8 @@ pandoc "$BUILD_DIR/README.md" ${EXTRA[@]+"${EXTRA[@]}"} -s -o "$NAME.tex" \
     --wrap=none \
     -V geometry:margin=1.5cm \
     -V colorlinks=true -V toccolor=black \
-    --resource-path="$BUILD_DIR"
+    -V header-includes='\usepackage{amssymb}\DeclareUnicodeCharacter{2713}{\checkmark}' \
+    --resource-path="$BUILD_DIR:."
 
 # Horizontal rule after every table body row (except the last one, which gets \bottomrule),
 # table captions moved below the table, and a page break after the table of contents
