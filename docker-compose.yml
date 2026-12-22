@@ -178,6 +178,21 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  jupyter:
+    image: quay.io/jupyter/scipy-notebook:ubuntu-24.04
+    container_name: jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      HBASE_REST_URL: http://hbase:8080
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-crypto}
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    depends_on:
+      hbase:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   kafka-data:
   hdfs-namenode:
