@@ -40,7 +40,6 @@ def _decode_rows(payload: dict, include_family: bool = False) -> dict[str, dict[
 
 class HBaseClient:
     def __init__(self, base_url: str | None = None, timeout: int = 30):
-        # Defaults to the Docker service URL; use http://localhost:8085 from the host.
         url = base_url or os.environ.get("HBASE_REST_URL", "http://hbase:8080")
         self.base_url = url.rstrip("/")
         self.timeout = timeout
@@ -107,7 +106,6 @@ class HBaseClient:
         resp = self.session.put(create_url, json=body, timeout=self.timeout)
         resp.raise_for_status()
 
-        # Rewrite Location host so scans work both inside Docker and via localhost:8085.
         scanner_path = urlparse(resp.headers["Location"]).path
         scanner_url = f"{self.base_url}{scanner_path}"
 
@@ -134,8 +132,6 @@ class HBaseClient:
             items = items[:limit]
         records = [{"row_key": rk, **cells} for rk, cells in items]
         return pd.DataFrame(records)
-
-    # --- Domain loaders matching build_views.py ---
 
     def load_daily_view(
         self,

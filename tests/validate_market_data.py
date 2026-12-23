@@ -13,7 +13,7 @@ dates = defaultdict(list)
 for line in sys.stdin:
     line = line.strip()
     if "\t" not in line:
-        continue                      # skip non-record lines
+        continue
     key, val = line.split("\t", 1)
     try:
         rec = json.loads(val)

@@ -5,7 +5,7 @@ All flows are in one process group `crypto_pipeline`, saved in `crypto_pipeline.
 - `coinbase_trades` gets live trades from Coinbase and sends them to Kafka,
 - `kafka_to_hdfs` reads the trades from Kafka and saves them in HDFS as Avro files.
 
-Kafka is between the two parts sbecause if HDFS is not working the trades are waiting in Kafka and are saved later.
+Kafka is between the two parts (works as buffer) because if HDFS is not working the trades are waiting in Kafka and are saved later.
 
 ## coinbase_trades: Coinbase → Kafka
 

@@ -6,9 +6,6 @@ MIN_DATE = "2017-01-01"
 
 RAW_CRYPTO_PRICES = f"{HDFS_BASE}/data/raw/coinbase_prices/*/*.avro"
 
-# Matches NiFi PutHDFS ("/data/raw/alphavantage_${kafka.key}/${hdfs.day}").
-# If your HDFS uses "/data/raw/alphavantage/<dataset>/" like count_market_data.py,
-# change the underscore below to a slash.
 RAW_AV_PATTERN = f"{HDFS_BASE}/data/raw/alphavantage_{{dataset}}/*/*.avro"
 
 OUT_BASE = f"{HDFS_BASE}/data/processed"

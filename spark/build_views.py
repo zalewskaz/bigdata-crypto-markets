@@ -145,7 +145,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
     w_date = Window.orderBy("date")
     w_ffill = w_date.rowsBetween(Window.unboundedPreceding, 0)
 
-    # Crypto daily OHLCV, simple returns, and 30-day annualized volatility (sqrt(365))
     if crypto_daily is not None:
         w_pair = Window.partitionBy("product_id").orderBy("date")
         w_pair_30 = w_pair.rowsBetween(-29, 0)
@@ -173,8 +172,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
             )
             view = view.join(part, on="date", how="left")
 
-    # Traditional market closes: combine weekly + daily (daily wins on overlapping dates),
-    # then forward-fill closes across weekends and holidays.
     market_parts = []
     if market_weekly is not None:
         market_parts.append(
@@ -200,7 +197,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
             .drop("_rn")
         )
 
-        # Daily source flag (highest-priority bar observed on each date)
         day_src = (
             market_levels.groupBy("date")
             .agg(F.max("_prio").alias("_max_prio"))
@@ -234,7 +230,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
                 .drop(f"_{prefix}_raw_close")
             )
 
-    # ETF daily returns and 30-trading-day annualized volatility (sqrt(252)), NOT forward-filled
     if market_daily is not None:
         w_sym = Window.partitionBy("symbol").orderBy("date")
         w_sym_30 = w_sym.rowsBetween(-29, 0)
@@ -257,7 +252,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
             )
             view = view.join(part, on="date", how="left")
 
-    # Fed funds rate (forward-filled) + daily change flag
     if fed_rate is not None:
         fed_raw = fed_rate.select("date", F.col("value").alias("_fed_raw"))
         view = (
@@ -274,7 +268,6 @@ def build_daily_view(spark, crypto_daily, market_weekly, market_daily, fed_rate,
             ).otherwise(F.lit(0)),
         )
 
-    # Daily live-trade rollups (populated only for dates with captured stream trades)
     if trades is not None:
         daily_trades = trades.groupBy(F.col("day").alias("date"), "product_id").agg(
             F.count("*").alias("trade_count"),
