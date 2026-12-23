@@ -63,3 +63,14 @@ The Avro schema used by `JsonTreeReader`:
 ```
 
 `price`, `size` and `time` are kept as text, so the raw zone has exactly the values from Coinbase. They are converted to numbers and timestamps later in Spark.
+
+## hdfs_cleanup: deleting old raw trades
+
+Raw trades in HDFS are kept for 7 days, the same as in Kafka. Every day at 01:00 UTC this small flow deletes the folder from 8 days ago.
+
+| Processor | Type | What it does |
+|---|---|---|
+| Daily trigger | GenerateFlowFile | starts the flow every day at 01:00 (cron `0 0 1 * * ?`) |
+| Delete old trades | DeleteHDFS | deletes `/data/raw/coinbase_trades/<today minus 8 days>/` with all files inside |
+
+The cleaned trades in `/data/processed/trades` are not deleted. `trades_to_parquet.py` overwrites only the days that are still in the raw folder, so older days stay in Parquet. Candles and Alpha Vantage data are not deleted, because they are small and the backfill was done only once.
